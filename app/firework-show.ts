@@ -96,9 +96,11 @@ export function startFireworks(canvas: HTMLCanvasElement) {
     if (w !== width) reset();
     width = w;
     height = h;
-    const ratio = Math.min(window.devicePixelRatio, 1.5, Math.sqrt(2400000 / (width * height)));
-    canvas.width = Math.round(width * ratio);
-    canvas.height = Math.round(height * ratio);
+    // Cap the cost of the soft background glow on large and high-DPI screens.
+    const ratio = Math.min(window.devicePixelRatio, 1.5, Math.sqrt(1100000 / (width * height)));
+    const pixelsX = Math.round(width * ratio), pixelsY = Math.round(height * ratio);
+    if (canvas.width !== pixelsX) canvas.width = pixelsX;
+    if (canvas.height !== pixelsY) canvas.height = pixelsY;
     ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
   }
 
@@ -135,7 +137,7 @@ export function startFireworks(canvas: HTMLCanvasElement) {
     ctx.globalCompositeOperation = "source-over";
     ctx.clearRect(0, 0, width, height);
     ctx.lineCap = "round";
-    shells = shells.filter(b => b.age < 2.5);
+    while (shells.length && shells[0].age >= 2.5) shells.shift();
     for (const b of shells) {
       b.age += dt;
       const t = b.age;
@@ -177,7 +179,8 @@ export function startFireworks(canvas: HTMLCanvasElement) {
       ctx.globalCompositeOperation = "lighter";
       const trailTime = b.willow ? .34 : .2;
       const tail = Math.max(0, t - trailTime);
-      const segments = b.willow ? 5 : 3;
+      // Short trails need fewer samples than the long, curved willow trails.
+      const segments = b.willow ? 3 : 2;
       for (const star of b.sparks) {
         if (t >= star.life) continue;
         const fade = Math.min(1, (star.life - t) * 2);

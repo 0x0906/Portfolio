@@ -2,7 +2,7 @@
 import { useEffect, useRef, type CSSProperties } from "react";
 import { createPortal } from "react-dom";
 import { useMotion } from "./motion";
-import { startFlights } from "./halloween-flights";
+import { startFlights } from "./holiday-flights";
 import "./halloween.css";
 
 const HalloweenSmoke = dynamic(() => import("./halloween-smoke"));

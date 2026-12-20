@@ -1,7 +1,6 @@
-function Santa() {
+function SantaFigure() {
   return (
-    <svg className="santa" viewBox="0 0 42 40" shapeRendering="crispEdges" aria-hidden="true">
-      <path fill="#4972a33d" d="M4 37h32v2H4zM8 39h23v1H8z"/>
+    <>
       {/* Sack and boots */}
       <path d="M5 21H3v-5h9v4h2v3h3v12h-2v2H4v-2H1V24h2v-2h2z"/>
       <path fill="#c67a34" d="M5 18h5v4h2v2h3v10H3v-9h2v-2h2v-3H5z"/>
@@ -36,6 +35,79 @@ function Santa() {
       <path fill="#ae1339" d="M12 8h3v2h-3zM25 7h3v3h-5V9h2z"/>
       <path fill="#fff" d="M12 10h18v3H12zM4 9h4v3H4z"/>
       <path fill="#cee2f3" d="M12 12h18v1H12zM4 11h3v1H4z"/>
+    </>
+  );
+}
+
+function Reindeer({ lead = false }: { lead?: boolean }) {
+  return (
+    <g className="reindeer" style={{ animationDelay: lead ? "-.32s" : "0s" }}>
+      <g className="hind-legs">
+        <path d="M8 24h10v9h-3v4h-5v-4h2v-4H8zM7 24h6v6h-3v3H5v2H0v-6h5v-2h2z"/>
+        <path fill="#af6338" d="M8 26h3v3H9v2H4v-1h3v-2h1zM14 28h2v4h-2z"/>
+      </g>
+      <g className="forelegs">
+        <path d="M21 25h7v9h-3v4h-5v-5h3v-4h-2zM26 24h5v3h7v6h-5v-2h-6v-2h-1z"/>
+        <path fill="#d5894a" d="M24 27h2v6h-2zM28 26h2v2h5v2h-6v-2h-1z"/>
+      </g>
+      {/* Tail, back, and cream chest */}
+      <path d="M8 19h14v-3h4v-3h6v11h-2v4h-4v2H10v-2H6v-4H3v-2H1v-6h5v2h2z"/>
+      <path fill="#be6d3d" d="M7 22h3v-2h13v-3h5v8h-3v3H11v-2H8z"/>
+      <path fill="#efaa60" d="M10 21h12v3H10z"/>
+      <path fill="#ffe7b9" d="M3 18h2v2h2v2H4v-1H3zM25 20h5v4h-2v3h-3v1h-5v-2h3v-3h2zM12 22h2v2h-2zM17 21h2v2h-2z"/>
+      {/* Antlers and ear */}
+      <path fill="#713d28" d="M29 12V8h-6V6h-3V1h3v3h2V0h3v5h3V1h3v6h-2v5zM34 11V6h3V2h3v6h-3v3z"/>
+      <path fill="#ffbf59" d="M21 2h1v3h4V1h1v5h4v3h-1V7h-6V6h-3zM35 7h3V3h1v4h-3v2h-1z"/>
+      <path d="M27 10h3V8h8v2h3v4h4v7h-3v2H29v-2h-3v-5h-3v-2h-3V8h6v2z"/>
+      <path fill="#cb7540" d="M22 10h3v2h4v-1h3v-1h5v2h2v4h3v4H29v-5h-3v-2h-4z"/>
+      <path fill="#ffe1b2" d="M32 17h4v-2h5v2h2v3h-2v1h-9z"/>
+      <path d="M34 12h3v4h-3zM36 19h3v1h-3zM40 14h6v5h-6z"/>
+      <path fill="white" d="M34 12h1v1h-1zM41 15h2v1h-2z"/>
+      {lead && <>
+        <circle className="nose-glow" cx="43" cy="16" r="6" fill="#ff442f"/>
+        <path fill="#ff3f39" d="M41 14h4v1h1v3h-5z"/>
+        <path fill="#fff" d="M42 15h2v1h-2z"/>
+      </>}
+      <path fill="#e9223b" d="M22 17h3v2h3v2h3v3h-4v-2h-3v-2h-2z"/>
+      <path d="M27 22h5v5h-5z"/>
+      <path fill="#ffca48" d="M28 23h3v3h-3z"/>
+    </g>
+  );
+}
+
+export function FlyingSleigh() {
+  return (
+    <div className="flying-sleigh">
+      <svg viewBox="0 0 182 56" fill="#122039" shapeRendering="crispEdges">
+        <path fill="none" stroke="#985425" strokeWidth="2" shapeRendering="geometricPrecision"
+          d="M61 23Q84 47 107 31Q134 44 159 24"/>
+        <path fill="none" stroke="#ffcf56" shapeRendering="geometricPrecision"
+          d="M61 22Q84 46 107 30Q134 43 159 23"/>
+        <g transform="translate(79 11)"><Reindeer /></g>
+        <g transform="translate(131 4)"><Reindeer lead /></g>
+        <g transform="translate(26 1)"><SantaFigure /></g>
+        {/* Curled runners and sleigh */}
+        <path d="M30 40h6v7h21v-7h6v7h6v-4h6v6h-3v3H20v-5h10z"/>
+        <path fill="#ffbd32" d="M32 42h2v6h25v-6h2v6h10v-3h2v3h-2v2H22v-2h10z"/>
+        <path d="M16 21h11v4h5v4h5v3h24v-4h10v7h-3v6h-5v3H28v-3h-4v-6h-3v-7h-5z"/>
+        <path fill="#db1538" d="M22 25h4v2h4v4h5v3h30v5h-4v3H29v-3h-3v-6h-3z"/>
+        <path fill="#ff4b49" d="M27 32h4v2h5v2h28v2H32v-2h-5z"/>
+        <path fill="#ffd14f" d="M18 23h7v4h4v3h5v3h29v-3h6v3h-3v2H33v-3h-5v-3h-4v-3h-6zM45 35h2v2h3v2h-3v2h-2v-2h-3v-2h3z"/>
+        {[[3,32],[12,44],[23,15],[29,51],[7,20]].map(([x,y], i) => (
+          <path key={x} className="sleigh-spark" transform={`translate(${x} ${y})`}
+            style={{ animationDelay: -i * .41 + "s" }} fill={i % 2 ? "#fff" : "#ffbd32"}
+            d="M-1 -3h2v2h2v2H1v2h-2V1h-2v-2h2z"/>
+        ))}
+      </svg>
+    </div>
+  );
+}
+
+function Santa() {
+  return (
+    <svg className="santa" viewBox="0 0 42 40" shapeRendering="crispEdges" aria-hidden="true">
+      <path fill="#4972a33d" d="M4 37h32v2H4zM8 39h23v1H8z"/>
+      <SantaFigure />
     </svg>
   );
 }

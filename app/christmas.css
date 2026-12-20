@@ -129,12 +129,56 @@
   .christmas-tree { right: 0; }
 }
 :root[data-holiday="christmas"] .pixel-field { opacity: .65; }
-.snowfall {
+/* Keep the flight above section backgrounds and below the readable content. */
+:root[data-holiday="christmas"] {
+  .masthead { isolation: auto; }
+  .hero, .footer-mouse, .mouse-reply { z-index: 1; }
+  .about, :is(#work, .quotes, footer) > .wrap { position: relative; z-index: 1; }
+}
+.christmas-sky, .snowfall {
   position: fixed;
   inset: 0;
-  z-index: 4;
   pointer-events: none;
   overflow: clip;
+}
+.snowfall { z-index: 4; }
+.christmas-sky { z-index: 0; opacity: .78; }
+.flying-sleigh, .sleigh-gift {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: clamp(152px, min(22vw, 28dvh), 340px);
+  aspect-ratio: 182 / 56;
+  opacity: 0;
+}
+.sleigh-gift { display: grid; place-items: center; }
+.sleigh-gift svg { width: clamp(16px, 11%, 32px); }
+.flying-sleigh svg { width: 100%; }
+.flying-sleigh .santa-wave { animation: santa-wave 3.8s ease-in-out infinite; }
+.reindeer { animation: reindeer-bound .78s ease-in-out infinite; }
+.hind-legs, .forelegs {
+  --stride: 22deg;
+  transform-origin: 12px 26px;
+  animation: reindeer-stride .78s ease-in-out infinite;
+  animation-delay: inherit;
+}
+.forelegs { --stride: -22deg; transform-origin: 26px 26px; }
+.nose-glow { animation: nose-glow 1.4s ease-in-out infinite alternate; }
+.sleigh-spark { animation: sleigh-spark 1.2s ease-in-out infinite; }
+@keyframes reindeer-bound {
+  50% { transform: translateY(-2px); }
+}
+@keyframes reindeer-stride {
+  0%, 100% { rotate: var(--stride); }
+  50% { rotate: calc(-1 * var(--stride)); }
+}
+@keyframes nose-glow {
+  from { opacity: .08; }
+  to { opacity: .4; }
+}
+@keyframes sleigh-spark {
+  0%, 70%, 100% { opacity: 0; }
+  35% { opacity: 1; }
 }
 .snowfall :is(.snow-crystal, .snow-powder) {
   position: absolute;
@@ -176,7 +220,7 @@
 @media (max-width: 760px), (max-height: 500px) {
   .snowfall span:nth-of-type(n+14), .snowfall i:nth-of-type(n+13) { display: none; }
 }
-:root:not([data-motion="on"]) .snowfall { display: none; }
+:root:not([data-motion="on"]) :is(.snowfall, .christmas-sky) { display: none; }
 @media print {
   .christmas, .christmas-hat, .party-hat, .holiday-greeting, .fireworks { display: none; }
 }

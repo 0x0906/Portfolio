@@ -105,7 +105,7 @@ export default function Hero() {
       <div className="hero-pixels" aria-hidden="true">
         <div className="pixel-field" />
       </div>
-      {holiday === "new-year" && createPortal(<Fireworks key={celebration} />, document.body)}
+      {holiday === "new-year" && createPortal(<Fireworks replay={celebration} />, document.body)}
       {holiday === "halloween" && <Halloween swarm={swarm} />}
       <section className="hero wrap" aria-labelledby="name">
         <div className="stage">
