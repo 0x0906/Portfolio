@@ -1,0 +1,22 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" font-family="Arial,sans-serif" fill="#17213b">
+  <defs><pattern id="dots" width="23" height="23" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.4" fill="#d3dcf4"/></pattern></defs>
+  <rect width="1200" height="750" fill="#f6f9ff"/>
+  <path d="M0 88h1200v662H0z" fill="url(#dots)"/>
+  <path d="M0 87h1200" stroke="#d7dfef"/>
+  <g font-size="20" font-weight="bold">
+    <text x="70" y="56" font-size="34" letter-spacing="-1">Trim<tspan fill="#384ef4">URL</tspan></text>
+    <text x="898" y="52">Log in</text>
+    <rect x="995" y="20" width="140" height="49" rx="12" fill="#384ef4"/>
+    <text x="1065" y="52" text-anchor="middle" fill="white">Sign up</text>
+  </g>
+  <g text-anchor="middle">
+    <text x="600" y="277" font-size="80" font-weight="bold" letter-spacing="-4">Short links. <tspan fill="#384ef4">Big impact.</tspan></text>
+    <text x="600" y="342" font-size="28" fill="#4c5874">Shorten a URL and track every click.</text>
+    <rect x="145" y="427" width="910" height="110" rx="22" fill="#dae3fa"/>
+    <rect x="145" y="418" width="910" height="110" rx="22" fill="white" stroke="#cfd7eb" stroke-width="2"/>
+    <text x="187" y="483" text-anchor="start" font-size="27" fill="#73809a">Paste your long URL here</text>
+    <rect x="831" y="434" width="208" height="78" rx="16" fill="#384ef4"/>
+    <text x="935" y="482" font-weight="bold" font-size="25" fill="white">Shorten URL</text>
+    <text x="600" y="605" font-size="21" fill="#4c5874">Custom links   ·   QR codes   ·   Click analytics</text>
+  </g>
+</svg>

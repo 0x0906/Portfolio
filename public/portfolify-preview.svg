@@ -1,0 +1,34 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" font-family="Arial,sans-serif" fill="#181622">
+  <rect width="1200" height="750" fill="#fcfbf7"/>
+  <text x="72" y="62" font-weight="bold" font-size="36" letter-spacing="-2">Portfolify</text>
+  <text x="887" y="56" font-size="20">Sign in</text>
+  <rect x="988" y="22" width="148" height="52" rx="26" fill="#181622"/>
+  <text x="1062" y="55" fill="white" text-anchor="middle" font-size="19">Get started</text>
+  <path d="M70 98h1060" stroke="#d3cfd7"/>
+  <g font-size="85" font-weight="bold" letter-spacing="-5">
+    <text x="65" y="279">Build your</text>
+    <text x="65" y="370" fill="#6841d9">portfolio.</text>
+  </g>
+  <g font-size="27" fill="#585460">
+    <text x="70" y="449">Write your story, add your projects,</text>
+    <text x="70" y="488">and publish when you’re ready.</text>
+  </g>
+  <rect x="70" y="546" width="258" height="72" rx="36" fill="#6841d9"/>
+  <text x="199" y="591" text-anchor="middle" fill="white" font-weight="bold" font-size="23">Create a portfolio</text>
+  <g transform="rotate(6 870 410)">
+    <rect x="674" y="169" width="438" height="484" rx="24" fill="#d3bfef"/>
+    <rect x="654" y="149" width="438" height="484" rx="24" fill="white" stroke="#181622" stroke-width="3"/>
+    <path d="M654 193h438" stroke="#181622" stroke-width="3"/>
+    <circle cx="684" cy="170" r="6"/><circle cx="705" cy="170" r="6"/><circle cx="726" cy="170" r="6"/>
+    <rect x="683" y="226" width="380" height="176" rx="14" fill="#e6dfff"/>
+    <text x="705" y="321" font-weight="bold" font-size="42" letter-spacing="-2">Alex Lee</text>
+    <text x="706" y="355" font-size="20">Designer</text>
+    <circle cx="980" cy="312" r="62" fill="#7453eb"/>
+    <path d="M980 253Q980 312 921 312Q980 312 980 371Q980 312 1039 312Q980 312 980 253" fill="white"/>
+    <text x="684" y="455" font-size="24" font-weight="bold">Projects</text>
+    <rect x="683" y="475" width="181" height="124" rx="10" fill="#ffb68d"/>
+    <circle cx="755" cy="537" r="43" fill="#e8512b"/><circle cx="792" cy="537" r="43" fill="#ffc951"/>
+    <rect x="882" y="475" width="181" height="124" rx="10" fill="#152e29"/>
+    <path d="M903 575l40-76 40 76zm56 0 40-76 40 76z" fill="#b2ef87"/>
+  </g>
+</svg>

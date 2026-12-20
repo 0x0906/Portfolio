@@ -1,0 +1,182 @@
+﻿:root:not([data-holiday="christmas"]) :is(.christmas, .christmas-hat, .christmas-greeting) {
+  display: none;
+}
+.christmas, .christmas-hat {
+  pointer-events: none;
+  user-select: none;
+}
+[data-holiday] .loader-panel svg { overflow: visible; }
+[data-holiday] .cat .heart { translate: -28px 3px; }
+@media (max-width: 760px), (orientation: portrait), (max-height: 560px) {
+  [data-holiday] .hero .cat span { top: auto; bottom: calc(114% + .65em); }
+}
+.christmas-lights {
+  position: absolute;
+  inset: 0 0 auto;
+  display: flex;
+  z-index: 2;
+  overflow: clip;
+}
+.christmas-lights svg {
+  flex: 1 0 0;
+  min-width: 0;
+}
+.bulb-glow { opacity: 0; }
+:root[data-motion="on"] .bulb,
+:root[data-motion="on"] .bulb-glow {
+  animation: christmas-blink 2.6s ease-in-out var(--blink-delay) infinite;
+}
+:root[data-motion="on"] .bulb-glow { animation-name: christmas-glow; }
+@keyframes christmas-blink {
+  0%, 32%, 100% { opacity: 1; }
+  48%, 75% { opacity: .28; }
+}
+@keyframes christmas-glow {
+  0%, 32%, 100% { opacity: .28; }
+  48%, 75% { opacity: 0; }
+}
+[data-holiday] .hero .hero-tools { width: 100%; align-items: center; }
+.holiday-greeting {
+  display: flex;
+  align-items: center;
+  gap: .38em;
+  margin-right: auto;
+  font: italic clamp(18px, 1.7vw, 28px)/1.2 var(--serif);
+  letter-spacing: -.035em;
+  white-space: nowrap;
+}
+.holiday-greeting svg { width: 1.28em; }
+@media (max-width: 460px) {
+  .holiday-greeting { font-size: 16px; }
+  [data-holiday] .hero .hero-tools { gap: 9px; }
+}
+@media (max-width: 460px) and (min-height: 520px) {
+  [data-holiday] .hero .hero-tools { justify-content: center; flex-wrap: wrap; gap: 20px 14px; }
+  .holiday-greeting { width: 100%; justify-content: center; font-size: 19px; }
+}
+@media (max-width: 460px) and (max-height: 519px) {
+  [data-holiday] .hero-tools .paint-button { padding: 4px; }
+  [data-holiday] .hero-tools .paint-button span { display: none; }
+}
+.christmas-lights svg:nth-child(n+5) { display: none; }
+@media (min-width: 1600px), (min-aspect-ratio: 3/2) {
+  .christmas-lights svg:nth-child(n+5) { display: block; }
+}
+@media (max-width: 960px) {
+  .christmas-lights svg:nth-child(n+4) { display: none; }
+}
+@media (max-width: 600px) {
+  .christmas-lights svg:nth-child(n+3) { display: none; }
+}
+@media (max-height: 700px) and (min-width: 461px), (max-height: 600px), (min-aspect-ratio: 2/1) {
+  .christmas-lights { display: none; }
+}
+
+:root[data-holiday="christmas"] .hero-tools { position: relative; }
+.santa, .christmas-tree {
+  position: absolute;
+  bottom: calc(100% + 4dvh);
+  width: min(14cqw, 17dvh, 184px);
+  fill: #122039;
+  overflow: visible;
+  pointer-events: none;
+  user-select: none;
+}
+.santa { left: clamp(0px, 22cqw - 160px, 12cqw); }
+.christmas-tree { right: clamp(0px, 22cqw - 160px, 12cqw); }
+.santa-wave { transform-origin: 29px 25px; }
+.tree-star { transform-origin: 21px 5px; }
+:root[data-motion="on"] .masthead:not([data-offscreen]) {
+  .santa-wave { animation: santa-wave 5s ease-in-out infinite; }
+  .tree-light { animation: tree-twinkle 2.4s ease-in-out infinite; }
+  .tree-star { animation: star-glow 3.2s ease-in-out infinite alternate; }
+}
+@keyframes santa-wave {
+  0%, 34%, 100% { rotate: 0deg; }
+  7%, 21% { rotate: -18deg; }
+  14%, 28% { rotate: 12deg; }
+}
+@keyframes tree-twinkle {
+  0%, 48%, 86%, 100% { opacity: 1; }
+  56%, 78% { opacity: .24; }
+}
+@keyframes star-glow {
+  from { opacity: .65; scale: .95; }
+  to { opacity: 1; scale: 1.04; }
+}
+@media (max-width: 600px) and (min-height: 520px) and (orientation: portrait) {
+  :root[data-holiday="christmas"] .hero-tools {
+    display: grid;
+    grid-template-columns: max-content max-content;
+    justify-content: center;
+    gap: 18px 12px;
+  }
+  .christmas-greeting { grid-column: 1 / -1; width: max-content; margin: auto; }
+  .santa, .christmas-tree { bottom: 0; width: min(21cqw, 13dvh, (100cqw - 180px) / 2); }
+  .santa { left: -2cqw; }
+  .christmas-tree { right: -2cqw; }
+}
+@media (max-width: 319px) and (min-height: 520px) {
+  :root[data-holiday="christmas"] .paint-button { padding: 5px; justify-self: end; }
+  :root[data-holiday="christmas"] .paint-button span { display: none; }
+  .santa, .christmas-tree { width: 21cqw; }
+}
+@media (max-height: 519px), (max-width: 600px) and (orientation: landscape) {
+  :root[data-holiday="christmas"] .intro { max-width: 64cqw; }
+  :root[data-holiday="christmas"] .role { font-size: clamp(19px, 7cqw, 25px); }
+  .santa, .christmas-tree { bottom: calc(100% + 2dvh); width: min(16cqw, 16dvh); }
+  .santa { left: 0; }
+  .christmas-tree { right: 0; }
+}
+:root[data-holiday="christmas"] .pixel-field { opacity: .65; }
+.snowfall {
+  position: fixed;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  overflow: clip;
+}
+.snowfall :is(.snow-crystal, .snow-powder) {
+  position: absolute;
+  top: -30px;
+  left: clamp(24px, var(--position), 100% - 24px);
+  --swing: clamp(-5vw, var(--drift), 5vw);
+  animation: snow-fall var(--fall) linear infinite,
+             snow-sway var(--sway) ease-in-out infinite alternate;
+  animation-delay: var(--phase);
+}
+.snow-powder {
+  border-radius: 58% 42% 65% 35% / 44% 63% 37% 56%;
+  background: radial-gradient(ellipse at 42% 36%, #fff 34%, #e3f3ff 56%, #8dbbe1 85%);
+  box-shadow: 0 0 1px #4576a8, 0 1px 3px #558ccc88;
+  opacity: .94;
+}
+.snow-powder:nth-of-type(odd) { border-radius: 45% 60% 42% 64%; }
+.snowfall i.snow-powder { opacity: .76; }
+.snow-crystal { opacity: .84; }
+.snow-crystal svg {
+  width: 100%;
+  filter: drop-shadow(0 1px 1px #4785ba77);
+  animation: snow-flutter var(--sway) ease-in-out var(--phase) infinite alternate;
+}
+@keyframes snow-flutter {
+  from { transform: rotateX(-32deg) rotateY(10deg); }
+  to { transform: rotateX(20deg) rotateY(36deg); }
+}
+@keyframes snow-fall {
+  to { transform: translateY(calc(100vh + 60px)) rotate(var(--spin)); }
+}
+@keyframes snow-sway {
+  from { translate: calc(-50% - var(--swing)) 0; }
+  to { translate: calc(-50% + var(--swing)) 0; }
+}
+@media (max-width: 1024px) {
+  .snowfall span:nth-of-type(n+20), .snowfall i:nth-of-type(n+19) { display: none; }
+}
+@media (max-width: 760px), (max-height: 500px) {
+  .snowfall span:nth-of-type(n+14), .snowfall i:nth-of-type(n+13) { display: none; }
+}
+:root:not([data-motion="on"]) .snowfall { display: none; }
+@media print {
+  .christmas, .christmas-hat, .party-hat, .holiday-greeting, .fireworks { display: none; }
+}

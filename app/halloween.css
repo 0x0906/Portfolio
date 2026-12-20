@@ -1,0 +1,309 @@
+﻿:root:not([data-holiday="halloween"]) :is(.halloween, .halloween-lanterns, .witch-hat, .halloween-greeting) {
+  display: none;
+}
+/* Keep the fixed Halloween layer between section backgrounds and their contents. */
+:root[data-holiday="halloween"] {
+  .masthead { z-index: 1; }
+  :is(#work, .quotes, footer) > .wrap { position: relative; z-index: 2; }
+  .about > :not(.skills), .skills > *, .footer-mouse, .mouse-reply { z-index: 2; }
+}
+.halloween {
+  position: fixed;
+  inset: 0;
+  overflow: clip;
+  pointer-events: none;
+  z-index: -1;
+}
+.halloween-sky {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  pointer-events: none;
+}
+:root[data-holiday="halloween"] .hero-pixels {
+  background:
+    radial-gradient(ellipse at 0 0, #aa70ff55, transparent 50%),
+    radial-gradient(ellipse at 100% 0, #ff923e55, transparent 48%),
+    radial-gradient(ellipse at bottom, #a978fa24, transparent 60%);
+}
+.cobwebs > svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: min(24vw, 24dvh, 240px);
+  color: #34204680;
+}
+.cobwebs > svg + svg {
+  left: auto;
+  right: 0;
+  scale: -1 1;
+  width: min(20vw, 19dvh, 190px);
+}
+.web-spider {
+  position: absolute;
+  left: max(3vw, 18px);
+  top: 0;
+  width: clamp(22px, 3.2vw, 46px);
+  translate: -50% 0;
+  transform-origin: top;
+  animation: spider-drop 10s ease-in-out -2s infinite;
+}
+.web-spider::before {
+  content: "";
+  display: block;
+  height: min(24dvh, 300px);
+  width: 1px;
+  margin: auto;
+  background: #342046ad;
+}
+.halloween::before {
+  content: "";
+  position: absolute;
+  inset: -4% -10% auto;
+  height: 42%;
+  background: url("/halloween-fog.webp") center / 100% 100% no-repeat;
+  transform: rotate(180deg);
+  filter: brightness(.49) saturate(1.4);
+  mask-image: radial-gradient(ellipse 60% 88% at 55% 30%, #0001, black);
+  animation: storm-cloud 14s ease-in-out infinite alternate;
+  transition: opacity .6s;
+}
+@keyframes storm-cloud {
+  from { translate: -7% 0; }
+  to { translate: 7% -8%; }
+}
+.haunting {
+  position: absolute;
+  inset: 0;
+  isolation: isolate;
+  overflow: hidden;
+  transition: opacity .45s;
+}
+.storm-forks {
+  position: absolute;
+  inset: 0 0 auto;
+  width: 100%;
+  opacity: 0;
+  filter: drop-shadow(0 0 5px #d292ff);
+  animation: storm-flicker 13s ease-out -1s infinite;
+}
+@keyframes storm-flicker {
+  0%, 11%, 21%, 100% { opacity: 0; }
+  12% { opacity: .88; }
+  15% { opacity: .26; }
+  16% { opacity: .57; }
+}
+.haunting::before, .haunting::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: min(54vw, 75dvh);
+  height: min(52vw, 72dvh);
+  bottom: -8%;
+  right: -12%;
+  background: url("/halloween-fog.webp") right bottom / 160% 120%;
+  mask-image: radial-gradient(ellipse 55% 48% at 60% 55%, black, transparent);
+  filter: brightness(.38);
+  animation: gather 21s ease-in-out -3s infinite;
+}
+.haunting::after {
+  right: auto;
+  left: -12%;
+  scale: -1 1;
+  animation-delay: -13.5s;
+}
+@keyframes gather {
+  0%, 58%, 100% { opacity: 0; translate: 0 15%; }
+  14%, 41% { opacity: .86; }
+  47% { translate: 0 -6%; }
+}
+.shadow-visitor {
+  --retreat: 108%;
+  position: absolute;
+  bottom: 12%;
+  right: 0;
+  width: min(21vw, 24dvh, 280px);
+  filter: drop-shadow(0 0 18px #2c0e4b99);
+  animation: lurk 21s ease-in-out -3s infinite;
+}
+.shadow-visitor + .shadow-visitor {
+  --retreat: -108%;
+  left: 0;
+  right: auto;
+  bottom: 15%;
+  scale: -1 1;
+  translate: -108% 0;
+  animation-delay: -13.5s;
+}
+.shadow-gaze {
+  transform-box: fill-box;
+  transform-origin: center;
+  filter: drop-shadow(0 0 3px #ff4600ad);
+  animation: shadow-blink 6s ease-in-out infinite;
+}
+.masthead[data-edges] .halloween::before,
+.masthead[data-edges] .haunting { opacity: 0; }
+.masthead[data-edges] .halloween::before,
+.masthead[data-edges] .haunting *,
+.masthead[data-edges] .haunting::before,
+.masthead[data-edges] .haunting::after,
+:root:has(dialog[open]) .haunting::before,
+:root:has(dialog[open]) .haunting::after,
+:root:has(dialog[open]) .halloween::before { animation-play-state: paused; }
+.masthead[data-edges] .cobwebs { display: none; }
+@keyframes lurk {
+  0%, 50%, 100% { translate: var(--retreat) 12%; opacity: 0; }
+  9%, 38% { translate: calc(var(--retreat) * .08) 2%; opacity: 1; }
+  23% { translate: 0 -3%; opacity: 1; }
+  42% { translate: 0 4%; opacity: 1; }
+}
+@keyframes shadow-blink {
+  0%, 38%, 43%, 100% { scale: 1; }
+  40%, 41% { scale: 1 .04; }
+}
+@media (orientation: portrait) {
+  .shadow-visitor { width: min(21vw, 17dvh); bottom: 15%; }
+}
+@media (min-width: 461px) and (max-width: 760px) {
+  .shadow-visitor, .shadow-visitor + .shadow-visitor { width: min(13vw, 19dvh); bottom: 17%; }
+}
+@media (max-width: 460px) {
+  .shadow-visitor, .shadow-visitor + .shadow-visitor { width: 22vw; bottom: 7%; }
+}
+@media (max-width: 320px) {
+  .shadow-visitor, .shadow-visitor + .shadow-visitor { width: 17vw; }
+}
+@media (max-width: 460px) and (max-height: 519px) {
+  .shadow-visitor, .shadow-visitor + .shadow-visitor { width: 15vw; bottom: max(60px, 17%); }
+}
+@keyframes spider-drop {
+  0%, 95%, 100% { transform: translateY(-105%); }
+  22%, 60% { transform: translateY(-22%) rotate(-1deg); }
+  37%, 71% { transform: translateY(-5%) rotate(1deg); }
+}
+.halloween-lanterns {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 3;
+  pointer-events: none;
+}
+.lantern {
+  position: absolute;
+  top: 0;
+  left: 4%;
+  width: clamp(34px, 4.4vw, 76px);
+  transform-origin: top;
+  animation: swing 4s ease-in-out infinite alternate;
+}
+.lantern + .lantern { left: auto; right: 4%; animation-delay: -3s; }
+.masthead[data-edges] ~ .halloween-lanterns {
+  .lantern { left: 2%; }
+  .lantern + .lantern { left: auto; right: 2%; }
+}
+.lantern::before {
+  content: "";
+  display: block;
+  margin: auto;
+  width: 2px;
+  height: 5dvh;
+  background: #2a173e;
+}
+.lantern + .lantern::before { height: 3dvh; }
+.lantern svg { filter: drop-shadow(0 3px 10px #ff9529aa); }
+.masthead:not([data-edges]) .cobwebs > svg { color: #e4daf680; }
+.candle { animation: flicker 2.2s infinite alternate; }
+.halloween-greeting:enabled:hover svg { transform: rotate(-14deg) scale(1.15); }
+.halloween-smoke {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.halloween-smoke:not([data-active]) {
+  background: url("/halloween-fog.webp") bottom left / 54% 32% no-repeat;
+  mask-image: radial-gradient(ellipse 36% 26% at 8% 96%, black, transparent);
+  filter: brightness(.42);
+  opacity: .52;
+}
+.ghost, .bat, .flying-witch {
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+}
+.ghost {
+  width: clamp(24px, 3vw, 44px);
+  filter: drop-shadow(0 0 5px #c2aff9aa);
+}
+.ghost + .ghost { width: clamp(19px, 2.4vw, 36px); }
+.bat svg, .swarm svg, .flying-witch svg { overflow: visible; }
+.bat svg { animation: wing-lift var(--beat) ease-in-out infinite; }
+.wings {
+  transform-origin: 50% 55%;
+  animation: flap var(--beat, 290ms) ease-in-out infinite;
+}
+.flying-witch {
+  --cloak: #8556cd;
+  width: min(15dvh, clamp(65px, 7.4vw, 116px));
+  filter: drop-shadow(0 1px 2px #ffc18873);
+}
+.flying-witch + .flying-witch {
+  --cloak: #278e8a;
+  width: min(13dvh, clamp(54px, 6.5vw, 96px));
+}
+.witch-cloak {
+  transform-origin: 37px 20px;
+  animation: billow .55s ease-in-out infinite alternate;
+}
+.broom-sparks { animation: sparks .95s ease-out infinite; }
+@keyframes billow {
+  from { rotate: -5deg; }
+  to { rotate: 9deg; }
+}
+@keyframes sparks {
+  from { transform: translate(5px, 0); opacity: 0; }
+  20% { opacity: 1; }
+  to { transform: translate(-12px, 4px); opacity: 0; }
+}
+.swarm > div {
+  position: absolute;
+  width: clamp(28px, 4vw, 65px);
+  left: 48%;
+  top: 32%;
+  animation: escape 1.5s ease-out both;
+}
+.swarm .wings { animation-iteration-count: 10; }
+.masthead[data-edges] .bat svg { filter: drop-shadow(0 0 2px #d9aeff); }
+.masthead[data-edges] .halloween-sky { opacity: .84; }
+@keyframes swing { from { rotate: -8deg; } to { rotate: 8deg; } }
+@keyframes flicker { 0%, 55%, 72% { opacity: 1; } 50%, 65%, 100% { opacity: .48; } }
+@keyframes flap {
+  0%, 100% { transform: scale(1, 1.22); }
+  42% { transform: scale(.88, -.75); }
+  65% { transform: scale(.8, .25); }
+}
+@keyframes wing-lift {
+  0%, 100% { translate: 0 1px; }
+  48% { translate: 0 -1px; }
+}
+@keyframes escape {
+  0% { transform: scale(.3); opacity: 0; }
+  12%, 65% { opacity: 1; }
+  100% { transform: translate(var(--escape), -38dvh) scale(1.25); opacity: 0; }
+}
+:root:not([data-motion="on"]) .halloween-sky { display: none; }
+@media (max-width: 760px) {
+  .masthead[data-edges] ~ .halloween-lanterns {
+    .lantern { width: 20px; left: 4px; }
+    .lantern + .lantern { left: auto; right: 4px; }
+    .lantern::before { height: 2dvh; }
+  }
+  .bat svg { scale: .8; }
+}
+@media (max-height: 600px) {
+  .lantern { width: 26px; }
+  .lantern::before, .lantern + .lantern::before { height: 1dvh; }
+  .ghost { width: 20px; }
+}
+@media print { .halloween, .halloween-lanterns, .halloween-smoke, .witch-hat, .halloween-greeting { display: none; } }
