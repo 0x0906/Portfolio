@@ -1,6 +1,7 @@
 ﻿import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { MotionProvider } from "./motion";
+import { description, siteUrl, title } from "./site";
 import { defaultPalette, paletteKey, palettes } from "./palettes";
 import "./globals.css";
 import "./palettes.css";
@@ -11,9 +12,27 @@ const geist = localFont({
   display: "swap",
 });
 
+const images = siteUrl && [{
+  url: new URL("/portfolio-card.png", siteUrl),
+  width: 1200,
+  height: 630,
+  alt: "Vignesh, backend developer working with Node.js, TypeScript and PostgreSQL",
+}];
+
 export const metadata: Metadata = {
-  title: "Vignesh — Backend Developer",
-  description: "I build backend services with Node.js, TypeScript and PostgreSQL. View my projects, experience and resume.",
+  title,
+  description,
+  authors: [{ name: "Vignesh" }],
+  alternates: siteUrl && { canonical: siteUrl },
+  openGraph: {
+    type: "website",
+    siteName: "Vignesh",
+    title,
+    description,
+    url: siteUrl,
+    images,
+  },
+  twitter: { card: "summary_large_image", title, description, images },
 };
 
 export const viewport: Viewport = { colorScheme: "only light", themeColor: "#fafbf7" };

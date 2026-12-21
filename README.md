@@ -1,6 +1,6 @@
 # Vignesh M · Portfolio
 
-A personal portfolio built with Next.js, React and TypeScript. Visitors can play with a pixel cat, switch projects on a retro TV, browse quotes and choose a color palette. The site also includes seasonal effects and an optional visitor stats strip.
+A personal portfolio built with Next.js, React and TypeScript. Visitors can play with a pixel cat, switch projects on a retro TV, browse quotes and choose a color palette. The site also includes seasonal effects and an optional visitor stats counter.
 
 ## Run locally
 
@@ -20,7 +20,7 @@ Open [http://localhost:3000](http://localhost:3000). Stop the development server
 | Environment | Without `DATABASE_URL` | With `DATABASE_URL` |
 | --- | --- | --- |
 | Local development | Stores visits in SQLite | Reads and writes the selected Neon database |
-| Production build | Hides the stats strip | Shows the strip and uses Neon |
+| Production build | Hides the stats counter | Shows the counter and uses Neon |
 
 ### Connect Neon (optional)
 
@@ -37,9 +37,10 @@ Keep the connection string in server-side environment settings. Never commit `.e
 - **Visits** counts a new session after 30 minutes without an update. A normal refresh keeps the current session.
 - **Online now** estimates active browsers. Visible tabs send updates every 30 seconds. A browser expires from the count after 65 seconds without an update.
 - **Avg. visit** divides recorded time in visible tabs by total visits across all visitors. Closing a browser abruptly can lose part of the last interval.
-- **Top countries** lists up to three countries using the first known country per browser. The list appears once a visit includes a valid [Vercel country header](https://vercel.com/docs/headers/request-headers#x-vercel-ip-country). Local development does not infer countries.
 
-The stats endpoint sets a first-party, HTTP-only cookie scoped to `/api/stats` for one year. The database stores a random browser ID, the active tab ID, a last-seen timestamp, country code, visit count and visible time. It does not store IP addresses or exact locations. Records remain until removed by the database operator.
+The counter requests totals on page load and every 30 seconds while it is within 250 pixels of the viewport. Scrolling back to the counter triggers a fresh request. Hidden tabs send a final update and pause until visible again.
+
+The stats endpoint sets a first-party, HTTP-only cookie scoped to `/api/stats` for one year. The database stores a random browser ID, the active tab ID, a last-seen timestamp, visit count and visible time. The app does not collect IP addresses or locations for these stats. Records remain until removed by the database operator.
 
 ## Customize the portfolio
 
@@ -58,7 +59,7 @@ For each project, add a local preview to `public/` using the lowercase project n
 
 ### Controls and seasonal previews
 
-Click the cat or press **Enter** or **Space** while it has focus. Drag and release the yarn to play catch. Use the channel buttons to switch projects. Hover over the stats or press and hold to pause scrolling. Turning animations off shows one static list. The browser remembers the selected palette and motion preference.
+Click the cat or press **Enter** or **Space** while it has focus. Each tap on the cat cycles through a purr, a wave, a jump and kneading. Rub sideways across the cat to skip straight to kneading. When animations are on, the cat takes a short nap after 16 seconds of inactivity. Move the pointer over the hero or tap to wake it. Drag and release the yarn to play catch. Use the channel buttons to switch projects. The visitor counter shows one stat at a time and rotates every seven seconds. Click or tap to cycle through the stats, or use the left and right arrow keys while the counter has focus. Hovering or focusing pauses rotation. With animations off, the counter changes only when you choose another stat. The browser remembers the selected palette and motion preference.
 
 Seasonal effects follow the visitor’s local date. Open a preview link while the development server is running. Remove the query string to return to the automatic schedule.
 
@@ -85,6 +86,12 @@ The stats tests use an in-memory database. The production test starts the built 
 Stop the development server before starting the production server on the same port. Open [localhost:3000](http://localhost:3000) to check the production build.
 
 For Vercel, import the GitHub repository as a Next.js project. If you want production stats, initialize the production database and add `DATABASE_URL` to the project’s **Production** environment before deploying. Redeploy after changing the variable. Other hosts need a Node.js server to run the stats API and image optimizer.
+
+## Search and link previews
+
+The build uses Vercel's `VERCEL_PROJECT_PRODUCTION_URL` for the canonical homepage, profile metadata, sitemap and social preview image. To choose a different primary domain or deploy elsewhere, set `SITE_URL` to the full public address (for example, `https://example.com`) before building. Rebuild after changing domains. Local builds without either variable omit the public URLs.
+
+After deployment, check `/robots.txt`, `/sitemap.xml` and `/portfolio-card.png` on your domain. The sitemap lists one page because all portfolio sections share the homepage. You can submit it in [Google Search Console](https://search.google.com/search-console/).
 
 ## Before pushing to GitHub
 

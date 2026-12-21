@@ -36,6 +36,31 @@ test("production page, icons, headers and stats request validation", { timeout: 
 
   const page = await response.text();
   assert.match(page, /class="wordmark"/);
+  assert.match(page, /<title>Vignesh [^<]*Backend Developer/);
+  assert.equal(page.match(/<h1\b/g)?.length, 1);
+  for (const name of ["TrimURL", "Portfolify"]) {
+    assert.ok(page.includes(">" + name + "</h3>"));
+  }
+  const profile = JSON.parse(page.match(/<script type="application\/ld\+json">([^<]+)<\/script>/)[1]);
+  assert.equal(profile["@type"], "ProfilePage");
+  assert.equal(profile.mainEntity.name, "Vignesh");
+  const robots = await (await fetch(base + "/robots.txt")).text();
+  assert.match(robots, /Disallow: \/api\//);
+  const sitemap = await (await fetch(base + "/sitemap.xml")).text();
+  assert.match(sitemap, /<urlset\b/);
+  const href = page.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
+  const canonical = href && new URL(href).href;
+  assert.equal(profile.url, canonical);
+  if (canonical) {
+    assert.ok(robots.includes("Sitemap: " + canonical + "sitemap.xml"));
+    assert.ok(sitemap.includes("<loc>" + canonical + "</loc>"));
+    for (const tag of ['property="og:image"', 'name="twitter:image"']) {
+      assert.ok(page.includes(tag + ' content="' + canonical + 'portfolio-card.png"'));
+    }
+  }
+  const card = await fetch(base + "/portfolio-card.png");
+  assert.equal(card.status, 200);
+  assert.equal(card.headers.get("content-type"), "image/png");
   assert.match(page, /name="color-scheme" content="only light"/);
   assert.doesNotMatch(page, /postgres(?:ql)?:\/\/|DATABASE_URL/);
   for (const link of page.matchAll(/<a\s[^>]*target="_blank"[^>]*>/g)) {

@@ -6,7 +6,7 @@ import dynamic from "next/dynamic";
 import { useMotion } from "./motion";
 import PalettePicker from "./palette-picker";
 import { SiteStats } from "./site-stats";
-import Cat from "./cat";
+import Cat, { type Trick } from "./cat";
 import Yarn from "./yarn";
 import Halloween, { Pumpkin } from "./halloween";
 import "./christmas.css";
@@ -83,23 +83,23 @@ export default function Hero({ showStats }: { showStats: boolean }) {
     };
   }, [enabled]);
 
-  const [pets, setPets] = useState(0);
+  const [reaction, setReaction] = useState<{ trick: Trick; id: number } | null>(null);
   const [color, setColor] = useState(0);
   const [celebration, setCelebration] = useState(0);
   const [swarm, setSwarm] = useState(0);
   function replayFireworks() {
     if (enabled && holiday === "new-year") setCelebration(count => count + 1);
   }
-  function pet() {
-    setPets(count => count + 1);
-    replayFireworks();
+  function pet(trick: Trick) {
+    setReaction(previous => ({ trick, id: (previous?.id ?? 0) + 1 }));
+    if (trick !== "knead") replayFireworks();
   }
 
   useEffect(() => {
-    if (!pets) return;
-    const timer = setTimeout(() => setPets(0), 1350);
+    if (!reaction) return;
+    const timer = setTimeout(() => setReaction(null), reaction.trick === "knead" ? 2100 : 1350);
     return () => clearTimeout(timer);
-  }, [pets]);
+  }, [reaction]);
 
   return (
     <div className="masthead" id="top" ref={masthead}>
@@ -111,7 +111,7 @@ export default function Hero({ showStats }: { showStats: boolean }) {
       <section className="hero wrap" aria-labelledby="name">
         <div className="stage">
           <div className="status">Open to<br />work</div>
-          <Cat pets={pets} onPet={pet} />
+          <Cat reaction={reaction} enabled={enabled} onPet={pet} />
           <a href="#contact" className="say-hi">
             <svg className="bubble" viewBox="0 0 180 94" fill="currentColor" aria-hidden="true">
               <path stroke="var(--ink)" strokeWidth="4" d="M14 3H166V9H173V16H178V54H173V61H166V67H54V73H46V79H38V85H30V91H18V83H24V67H14V61H7V54H2V16H7V9H14Z"/>
@@ -122,51 +122,53 @@ export default function Hero({ showStats }: { showStats: boolean }) {
               <path stroke="var(--ink)" strokeWidth="2" d="M14 5L18 1M19 10H26M9 1V-4"/>
             </svg>
           </a>
-          <Yarn onCatch={pet} />
+          <Yarn onCatch={() => pet("catch")} />
         </div>
         <h1 id="name">
-          <button className="wordmark" data-color={color} data-shining={pets > 0} type="button" aria-label="Vignesh" aria-description="Change the color of my name and pet the cat."
+          <button className="wordmark" data-color={color} data-shining={!!reaction} type="button" aria-label="Vignesh" aria-description="Change the color of my name and pet the cat."
             onClick={() => {
               setColor(current => (current + 1) % 4);
-              pet();
+              pet("purr");
             }}>
-            <span key={pets} className="name-ink">Vignesh</span>
+            <span key={reaction?.id ?? 0} className="name-ink">Vignesh</span>
           </button>
         </h1>
         <div className="intro">
           <p className="role">Backend Developer</p>
           <p>I build APIs with Node.js, TypeScript, and PostgreSQL.</p>
         </div>
-        <div className="hero-tools">
-          {holiday === "christmas" && <Christmas />}
-          <button type="button" className="holiday-greeting halloween-greeting"
-            disabled={!enabled} onClick={() => setSwarm(count => count + 1)} title="Release the bats">
-            <Pumpkin /> Happy Halloween!
-          </button>
-          <p className="holiday-greeting christmas-greeting">
-            <svg viewBox="0 0 28 20" shapeRendering="crispEdges" aria-hidden="true">
-              <path fill="#116349" d="M0 1h5v2h5v3h3v7H6v-2H3V7H0zM28 1h-5v2h-5v3h-3v7h7v-2h3V7h3z"/>
-              <path fill="#38ab6b" d="M3 4h3v2h3v2h2v2H8V8H5V6H3zM25 4h-3v2h-3v2h-2v2h3V8h3V6h2z"/>
-              <path fill="#bb2337" d="M8 11h6v6H8zM15 11h6v6h-6zM12 15h5v5h-5z"/>
-              <path fill="#ff6254" d="M9 11h3v3H9zM16 11h3v3h-3zM13 16h2v2h-2z"/>
-            </svg>
-            Merry Christmas!
-          </p>
-          <button type="button" className="holiday-greeting new-year-greeting"
-            disabled={!enabled} onClick={replayFireworks} title="Replay the fireworks">
-            Happy New Year!
-          </button>
-          <PalettePicker onPreview={() => setColor(0)} />
-          <button className="motion-toggle" type="button" onClick={toggle}
-            aria-label={enabled ? "Pause animations" : "Play animations"}
-            title={enabled ? "Pause animations" : "Play animations"}>
-            <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" fill="currentColor">
-              <path d={enabled ? "M4 3h4v14H4zM12 3h4v14h-4z" : "M5 3v14l12-7z"} />
-            </svg>
-          </button>
+        <div className="hero-bottom">
+          <div className="hero-tools">
+            {holiday === "christmas" && <Christmas />}
+            <button type="button" className="holiday-greeting halloween-greeting"
+              disabled={!enabled} onClick={() => setSwarm(count => count + 1)} title="Release the bats">
+              <Pumpkin /> Happy Halloween!
+            </button>
+            <p className="holiday-greeting christmas-greeting">
+              <svg viewBox="0 0 28 20" shapeRendering="crispEdges" aria-hidden="true">
+                <path fill="#116349" d="M0 1h5v2h5v3h3v7H6v-2H3V7H0zM28 1h-5v2h-5v3h-3v7h7v-2h3V7h3z"/>
+                <path fill="#38ab6b" d="M3 4h3v2h3v2h2v2H8V8H5V6H3zM25 4h-3v2h-3v2h-2v2h3V8h3V6h2z"/>
+                <path fill="#bb2337" d="M8 11h6v6H8zM15 11h6v6h-6zM12 15h5v5h-5z"/>
+                <path fill="#ff6254" d="M9 11h3v3H9zM16 11h3v3h-3zM13 16h2v2h-2z"/>
+              </svg>
+              Merry Christmas!
+            </p>
+            <button type="button" className="holiday-greeting new-year-greeting"
+              disabled={!enabled} onClick={replayFireworks} title="Replay the fireworks">
+              Happy New Year!
+            </button>
+            <PalettePicker onPreview={() => setColor(0)} />
+            <button className="motion-toggle" type="button" onClick={toggle}
+              aria-label={enabled ? "Pause animations" : "Play animations"}
+              title={enabled ? "Pause animations" : "Play animations"}>
+              <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" fill="currentColor">
+                <path d={enabled ? "M4 3h4v14H4zM12 3h4v14h-4z" : "M5 3v14l12-7z"} />
+              </svg>
+            </button>
+          </div>
+          {showStats && <SiteStats />}
         </div>
       </section>
-      {showStats && <SiteStats />}
     </div>
   );
 }

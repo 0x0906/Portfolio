@@ -23,7 +23,6 @@
   --line: #101c3740;
   --muted: #464f63;
   --project-text: #d5d7d8;
-  --strip: #fed85d;
 }
 [data-palette="iris"] {
   --ink: #201936;
@@ -40,7 +39,6 @@
   --line: #20193640;
   --muted: #534d63;
   --project-text: #d9d7db;
-  --strip: #8ae6c8;
 }
 [data-palette="cherry"] {
   --ink: #211e1b;
@@ -57,7 +55,6 @@
   --line: #211e1b40;
   --muted: #53504c;
   --project-text: #d7d4ce;
-  --strip: #fe9168;
 }
 [data-palette="mint"] {
   --ink: #142d26;
@@ -74,7 +71,6 @@
   --line: #142d2640;
   --muted: #495c55;
   --project-text: #d5d8d1;
-  --strip: #f0cb97;
 }
 [data-palette="plum"] {
   --ink: #301522;
@@ -91,7 +87,6 @@
   --line: #30152240;
   --muted: #604a53;
   --project-text: #ded6d5;
-  --strip: #ffc966;
 }
 [data-palette="citrus"] {
   --ink: #0c2531;
@@ -108,7 +103,6 @@
   --line: #0c253140;
   --muted: #43565f;
   --project-text: #d3dada;
-  --strip: #fea090;
 }
 
 .hero { position: relative; }

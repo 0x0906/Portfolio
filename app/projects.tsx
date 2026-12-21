@@ -19,7 +19,7 @@ export default function Projects() {
     <section id="work" aria-labelledby="work-title">
       <div className="wrap">
         <h2 id="work-title">Projects</h2>
-        <article id="project" aria-labelledby="project-title">
+        <div id="project">
           <div className="tv">
             <div className="screen">
               <ProjectPreview active={active} hasSwitched={hasSwitched} />
@@ -41,19 +41,23 @@ export default function Projects() {
             </div>
           </div>
           <div className="project-copy">
-            <h3 id="project-title">{project.name}</h3>
-            <p>{project.description}</p>
-            <div className="project-links">
-              <a href={project.demo} target="_blank" rel="noreferrer">View site <Arrow /></a>
-              <a href={project.source} target="_blank" rel="noreferrer">GitHub <Arrow /></a>
-            </div>
-            <details key={project.name}>
-              <summary>How I built it</summary>
-              <ul>{project.details.map(detail => <li key={detail}>{detail}</li>)}</ul>
-              <p>{project.tools.join(", ")}</p>
-            </details>
+            {projects.map((item, index) => (
+              <article key={item.name} aria-labelledby={`project-title-${index}`} hidden={active !== index}>
+                <h3 id={`project-title-${index}`}>{item.name}</h3>
+                <p>{item.description}</p>
+                <div className="project-links">
+                  <a href={item.demo} target="_blank" rel="noreferrer" aria-label={`View site for ${item.name}`}>View site <Arrow /></a>
+                  <a href={item.source} target="_blank" rel="noreferrer" aria-label={`GitHub repository for ${item.name}`}>GitHub <Arrow /></a>
+                </div>
+                <details key={active === index ? "current" : "inactive"}>
+                  <summary>How I built it</summary>
+                  <ul>{item.details.map(detail => <li key={detail}>{detail}</li>)}</ul>
+                  <p>{item.tools.join(", ")}</p>
+                </details>
+              </article>
+            ))}
           </div>
-        </article>
+        </div>
       </div>
     </section>
   );

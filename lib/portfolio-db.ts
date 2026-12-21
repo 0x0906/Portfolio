@@ -63,30 +63,28 @@ function localBatch(queries: Query[]): Result[] {
 type Visit = {
   visitor: string;
   tab: string;
-  country: string | null;
   summary: boolean;
   leaving: boolean;
 };
 
 export async function recordVisit(
-  { visitor, tab, country, summary, leaving }: Visit,
+  { visitor, tab, summary, leaving }: Visit,
   now = Math.floor(Date.now() / 1000),
 ) {
   // One row per browser. Ignore long gaps and end only the active tab's timer.
   const queries: Query[] = [{
     query: `INSERT INTO portfolio_visitors AS v
-      (visitor_id, last_seen, active_tab, country)
-      VALUES ($1, $2, $3, $4)
+      (visitor_id, last_seen, active_tab)
+      VALUES ($1, $2, $3)
       ON CONFLICT (visitor_id) DO UPDATE SET
         visits = v.visits + CASE WHEN excluded.last_seen - v.last_seen >= 1800 THEN 1 ELSE 0 END,
         seconds_viewed = v.seconds_viewed + CASE
           WHEN v.active_tab IS NOT NULL AND excluded.last_seen - v.last_seen BETWEEN 0 AND 65
           THEN excluded.last_seen - v.last_seen ELSE 0 END,
         last_seen = excluded.last_seen,
-        active_tab = CASE WHEN $5 = 1 THEN NULL ELSE excluded.active_tab END,
-        country = COALESCE(v.country, excluded.country)
-      WHERE excluded.last_seen >= v.last_seen AND ($5 = 0 OR v.active_tab = excluded.active_tab)`,
-    params: [visitor, now, tab, country, leaving ? 1 : 0],
+        active_tab = CASE WHEN $4 = 1 THEN NULL ELSE excluded.active_tab END
+      WHERE excluded.last_seen >= v.last_seen AND ($4 = 0 OR v.active_tab = excluded.active_tab)`,
+    params: [visitor, now, tab, leaving ? 1 : 0],
   }];
   if (summary) {
     queries.push({
@@ -94,10 +92,6 @@ export async function recordVisit(
         COUNT(CASE WHEN active_tab IS NOT NULL AND last_seen >= $1 THEN 1 END) AS online
         FROM portfolio_visitors`,
       params: [now - 65],
-    }, {
-      query: `SELECT country, COUNT(*) AS visitors FROM portfolio_visitors
-        WHERE country IS NOT NULL GROUP BY country ORDER BY visitors DESC, country LIMIT 3`,
-      params: [],
     });
   }
   const connection = process.env.NODE_ENV === "test" ? undefined : process.env.DATABASE_URL;
@@ -109,6 +103,5 @@ export async function recordVisit(
     visits: Number(row.visits),
     online: Number(row.online),
     averageSeconds: Math.round(Number(row.seconds) / Number(row.visits)),
-    countries: results[2].rows.map(r => ({ code: String(r.country), visitors: Number(r.visitors) })),
   };
 }

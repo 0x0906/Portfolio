@@ -20,16 +20,16 @@ test("stats accept only small JSON events, including when no length is supplied"
   }
 });
 
-test("visits, visibility and country rankings", async () => {
+test("visits, foreground time and online expiry", async () => {
   function visit(visitor, now, options) {
     return recordVisit({
-      visitor, tab: "one", country: null, summary: true, leaving: false,
+      visitor, tab: "one", summary: true, leaving: false,
       ...options,
     }, now);
   }
-  const first = await visit("a", 100, { country: "IN" });
+  const first = await visit("a", 100);
   assert.equal(first.visits, 1);
-  assert.deepEqual(Object.keys(first).sort(), ["averageSeconds", "countries", "online", "visits"]);
+  assert.deepEqual(Object.keys(first).sort(), ["averageSeconds", "online", "visits"]);
   assert.equal(first.online, 1);
   assert.equal(await visit("a", 130, { summary: false }), null);
   await visit("a", 135, { tab: "two" });
@@ -40,20 +40,15 @@ test("visits, visibility and country rankings", async () => {
   const hidden = await visit("a", 145, { tab: "two", leaving: true });
   assert.equal(hidden.online, 0);
   assert.equal((await visit("a", 165)).averageSeconds, 45);
-  const second = await visit("b", 171, { country: "US" });
+  const second = await visit("b", 171);
   assert.equal(second.online, 2);
+  assert.equal((await visit("b", 230)).online, 2);
+  assert.equal((await visit("b", 231)).online, 1);
   assert.equal((await visit("b", 232)).online, 1);
-  await visit("c", 245, { country: "IN" });
-  await visit("d", 250, { country: "AU" });
-  await visit("e", 255, { country: "CA" });
-  const unknown = await visit("f", 260);
-  assert.deepEqual(unknown.countries, [
-    { code: "IN", visitors: 2 }, { code: "AU", visitors: 1 }, { code: "CA", visitors: 1 },
-  ]);
   const returning = await visit("a", 1965);
-  assert.equal(returning.visits, 7);
+  assert.equal(returning.visits, 3);
   assert.equal(returning.online, 1);
-  assert.equal(returning.averageSeconds, Math.round((45 + 61) / 7));
+  assert.equal(returning.averageSeconds, Math.round((45 + 61) / 3));
 });
 
 test("the Neon transport targets only the matching regional SQL endpoint", async t => {

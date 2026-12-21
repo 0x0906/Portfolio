@@ -7,6 +7,24 @@ import FooterPeekaboo from "./footer-peekaboo";
 import { certificates, degrees, email, github, linkedin, skills, training } from "./portfolio";
 import Projects from "./projects";
 import Quotes from "./quotes";
+import { description, siteUrl, title } from "./site";
+
+const profile = {
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  name: title,
+  description,
+  url: siteUrl,
+  mainEntity: {
+    "@type": "Person",
+    name: "Vignesh",
+    jobTitle: "Backend Developer",
+    image: siteUrl && new URL("/admin.png", siteUrl),
+    homeLocation: { "@type": "Place", name: "Tamil Nadu, India" },
+    sameAs: [github, linkedin],
+    knowsAbout: ["Node.js", "TypeScript", "PostgreSQL", "REST APIs"],
+  },
+};
 
 function About() {
   return (
@@ -89,6 +107,8 @@ export default function Home() {
   return (
     <>
       <a className="skip" href="#work">Skip to projects</a>
+      <script type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(profile).replace(/</g, "\\u003c") }} />
       <Hero showStats={process.env.NODE_ENV === "development" || !!process.env.DATABASE_URL} />
       <ScrollEffects />
       <main>

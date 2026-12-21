@@ -18,13 +18,11 @@ export async function POST(request: NextRequest) {
   const returning = existing && /^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/.test(existing);
   if (!returning && body.action !== "visit") return new Response(null, { status: 409 });
   const visitor = returning ? existing : randomUUID();
-  const code = process.env.VERCEL ? headers.get("x-vercel-ip-country") : null;
-  const country = code && /^[A-Z]{2}$/.test(code) && !["XX", "ZZ"].includes(code) ? code : null;
   const leaving = body.action === "leave";
   const summary = !leaving && body.summary === true;
 
   try {
-    const stats = await recordVisit({ visitor, tab: body.tab, country, summary, leaving });
+    const stats = await recordVisit({ visitor, tab: body.tab, summary, leaving });
     const response = stats ? NextResponse.json(stats) : new NextResponse(null, { status: 204 });
     response.headers.set("Cache-Control", "private, no-store");
     if (!returning) {
