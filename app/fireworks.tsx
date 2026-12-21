@@ -1,6 +1,7 @@
 import { useEffect, useRef, type CSSProperties } from "react";
 import { startFireworks } from "./firework-show";
 import { fallGroup } from "./fall-timing";
+import NewYearPlane from "./new-year-plane";
 
 const colors = ["#ff365f", "#ffae00", "#00bd99", "#8148ff", "#178bff", "#f04cc9"];
 const shapes = ["tile", "diamond", "ribbon", "star", "tile", "dot", "long", "diamond"];
@@ -14,6 +15,7 @@ export default function Fireworks({ replay }: { replay: number }) {
   return (
     <div className="fireworks" aria-hidden="true">
       <canvas ref={canvas} />
+      <NewYearPlane />
       <div className="confetti">
         {papers.map((timing, i) => {
           const tumbleDuration = 1.1 + (i * 23 + 5) % 19 / 10;

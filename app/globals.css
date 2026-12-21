@@ -1,4 +1,6 @@
 ﻿:root {
+  color-scheme: only light;
+  background-color: var(--paper);
   --cat-fur: #101c37;
   --cat-eyes: #fafbf7;
   --space: clamp(60px, 7vw, 116px);
@@ -103,7 +105,8 @@ h4 { font-size: 1.12em; letter-spacing: -.03em; line-height: 1.3; }
 .pixel-field {
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle, color-mix(in srgb, var(--title) 18%, transparent) 1.35px, transparent 1.65px) center / 22px 22px;
+  background: radial-gradient(circle, var(--title) 1.35px, transparent 1.65px) center / 22px 22px;
+  opacity: .18;
   mask-image: radial-gradient(ellipse 58% 58%, transparent 32%, black 100%);
 }
 .hero-pixels::before, .hero-pixels::after {
@@ -187,10 +190,11 @@ h1 {
   margin-bottom: -.1em;
   position: relative;
 }
-@supports (background-clip: text) {
+@supports ((background-clip: text) or (-webkit-background-clip: text)) {
   .name-ink {
     color: transparent;
     background: var(--ink-gradient, var(--name-fill));
+    -webkit-background-clip: text;
     background-clip: text;
   }
 }
@@ -209,7 +213,7 @@ h1 {
   .wordmark[data-shining=true] .name-ink { animation: spring .52s ease-out; transform-origin: center 75%; }
 }
 .wordmark[data-color="1"] { --ink-gradient: linear-gradient(165deg, var(--text), var(--title) 48%, var(--text)); }
-.wordmark[data-color="2"] { --ink-gradient: linear-gradient(165deg, var(--shade), color-mix(in srgb, var(--accent) 34%, var(--text)) 48%, var(--shade)); }
+.wordmark[data-color="2"] { --ink-gradient: linear-gradient(165deg, var(--shade), var(--name-accent) 48%, var(--shade)); }
 .wordmark[data-color="3"] { --ink-gradient: linear-gradient(165deg, var(--highlight), var(--shade) 48%, var(--highlight)); }
 @keyframes spring {
   0% { transform: scale(1,.88); }
@@ -361,27 +365,28 @@ h1 {
   81% { transform: translate(-12%,-16%) scale(.8); }
 }
 
-/* Project viewer */
+/* Keep the project layout stable as mobile browser bars show and hide. */
 #work {
   display: flex;
   align-items: center;
-  min-height: 100vh;
-  min-height: 100dvh;
-  padding-block: clamp(20px, 3dvh, var(--space));
+  min-height: calc(100vh + 1.8rem);
+  padding-block: clamp(20px, 3vh, var(--space));
   background: var(--ink);
+  /* Cover fractional pixels at the section boundaries without changing layout. */
+  box-shadow: 0 -1px var(--ink), 0 1px var(--ink);
   color: var(--paper);
 }
-#work > .wrap { width: min(89%, clamp(1420px, 165dvh, 2240px)); }
-#work-title { font-size: clamp(52px, min(7vw, 11dvh), 160px); }
+#work > .wrap { width: min(89%, clamp(1420px, 165vh, 2240px)); }
+#work-title { font-size: clamp(52px, min(7vw, 11vh), 160px); }
 #project {
   display: grid;
   grid-template-columns: 54% minmax(0, 1fr);
   align-items: start;
   gap: 7%;
-  margin-top: clamp(16px, 3dvh, 2em);
+  margin-top: clamp(16px, 3vh, 2em);
 }
-.project-copy { align-self: center; font-size: clamp(1em, 1.8dvh, 26px); }
-.project-copy h3 { font-size: clamp(42px, min(5.5vw, 10dvh), 120px); margin-bottom: .32em; }
+.project-copy { align-self: center; font-size: clamp(1em, 1.8vh, 26px); }
+.project-copy h3 { font-size: clamp(42px, min(5.5vw, 10vh), 120px); margin-bottom: .32em; }
 .project-copy p, .project-copy li { color: var(--project-text); }
 .project-links { display: flex; flex-wrap: wrap; gap: .5em 2em; margin: 1.35em 0; }
 .project-links a, .project-copy summary { min-height: 44px; font-weight: 600; }
@@ -396,11 +401,11 @@ h1 {
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 /* Television cabinet */
 .tv {
-  --rim: clamp(9px, min(1.4vw, 2.5dvh), 24px);
-  --antenna: clamp(34px, min(5vw, 7dvh), 82px);
+  --rim: clamp(9px, min(1.4vw, 2.5vh), 24px);
+  --antenna: clamp(34px, min(5vw, 7vh), 82px);
   position: relative;
   width: 100%;
-  max-width: 90dvh;
+  max-width: 90vh;
   justify-self: center;
   margin-block: var(--antenna) 16px;
   padding: var(--rim);
@@ -516,18 +521,14 @@ h1 {
   width: min(82%,360px);
   aspect-ratio: 4/5;
   align-self: center;
-  display: grid;
-  place-items: center;
   rotate: -3deg;
   background: var(--accent);
-  color: var(--primary);
   border: 12px solid white;
   border-bottom-width: 32px;
-  box-shadow: 0 2px 5px #132c2914, 0 12px 26px #132c2924;
+  box-shadow: 0 0 0 2px var(--ink), 4px 5px 0 2px var(--ink), 0 12px 24px #132c2924;
   isolation: isolate;
 }
-.portrait svg { width: 46%; }
-.portrait img { object-fit: cover; }
+.portrait img { object-fit: cover; outline: 1px solid var(--line); }
 .portrait::after {
   content: "";
   position: absolute;
@@ -723,7 +724,7 @@ h1 {
 .quotes figure[aria-hidden=true] { visibility: hidden; }
 .quotes figure[aria-hidden=false] { animation: appear .4s ease-out; }
 blockquote { font: italic clamp(38px, 5.4vw, 88px)/1.03 var(--serif); letter-spacing: -.06em; text-wrap: balance; max-width: 24ch; margin: auto; }
-figcaption { margin-top: 2em; font-weight: 620; }
+.quotes figcaption { margin-top: 2em; font-weight: 620; }
 cite { font-weight: 400; font-style: normal; }
 cite::before { content: " / "; }
 .quote-controls { display: flex; align-items: center; justify-content: center; gap: clamp(9px, 3vw, 22px); font-size: 15px; }
@@ -796,6 +797,8 @@ footer a:hover { color: var(--accent); }
 
 /* Preserve the edges of letters as seasonal effects pass behind them. */
 :root[data-holiday] {
+  --holiday-vehicle-width: clamp(152px, min(22vw, 28dvh), 340px);
+  --holiday-rider-width: min(15dvh, clamp(65px, 7.4vw, 116px));
   #work { --reading-bg: var(--ink); }
   .quotes { --reading-bg: var(--accent-tint); }
   footer { --reading-bg: var(--deep); }
@@ -805,28 +808,43 @@ footer a:hover { color: var(--accent); }
   }
 }
 
-@media (max-width: 559px), (max-width: 1100px) and (max-aspect-ratio: 9/10) {
-  #project { grid-template-columns: minmax(0, 1fr); gap: clamp(20px, 3dvh, 2.5em); }
-  .tv { --rim: min(2.6vw, 2dvh); max-width: clamp(340px, 110dvh - 470px, 60dvh); }
+@media (min-width: 760px) and (min-aspect-ratio: 11/10) and (max-aspect-ratio: 8/5) {
+  #work > .wrap { width: min(92%, 2240px); }
+  #work-title { font-size: clamp(52px, 10.5vh, 160px); }
+  #project { grid-template-columns: 59% minmax(0, 1fr); column-gap: 4%; }
+  .project-copy { font-size: clamp(1em, 2.05vh, 26px); }
+}
+@media (max-width: 559px), (min-height: 600px) and (max-aspect-ratio: 11/10) {
+  #project { grid-template-columns: minmax(0, 1fr); gap: clamp(20px, 3vh, 2.5em); }
+  .tv { --rim: min(2.6vw, 2vh); max-width: clamp(340px, 110vh - 470px, 65vh); }
   .project-links { margin-block: .75em; }
   .project-copy summary { padding-block: .65em; }
 }
-@media (max-width: 559px) and (min-height: 780px) and (max-aspect-ratio: 3/5) {
-  #work-title { font-size: min(17vw, 8dvh); }
-  .project-copy { font-size: clamp(16px, min(4.6vw, 2.1dvh), 20px); }
-  .project-copy h3 { font-size: min(14vw, 6.5dvh); }
+@media (min-width: 560px) and (min-height: 600px) and (max-aspect-ratio: 11/10) {
+  #work-title { font-size: clamp(48px, 7vh, 145px); }
+  #project { margin-top: 2vh; row-gap: clamp(16px, 2.3vh, 2.5em); }
+}
+@media (min-height: 780px) and (max-aspect-ratio: 11/20) {
+  #work > .wrap { width: min(92%, 1420px); }
+  #work-title { font-size: min(17vw, 8vh, 160px); }
+  #project { margin-top: 3vh; row-gap: 4vh; }
+  .project-copy { font-size: clamp(16px, min(4.6vw, 2.1vh), 36px); }
+  .project-copy h3 { font-size: min(14vw, 6.5vh, 120px); }
 }
 @media (max-width: 760px) and (max-height: 720px), (max-height: 560px) {
   #work { padding-block: 12px; }
-  #work-title { font-size: clamp(36px, 7dvh, 52px); }
+  #work-title { font-size: clamp(36px, 7vh, 52px); }
   #project { margin-top: 12px; row-gap: 16px; }
-  .project-copy h3 { font-size: clamp(32px, 6dvh, 44px); margin-bottom: .2em; }
+  .project-copy h3 { font-size: clamp(32px, 6vh, 44px); margin-bottom: .2em; }
   .project-links { margin-block: .35em; }
   .project-copy summary { padding-block: .5em; }
 }
 @media (min-width: 560px) and (max-height: 560px) {
   #project { grid-template-columns: 50% minmax(0, 1fr); column-gap: 4%; }
-  .tv { --antenna: 22px; max-width: max(240px, 100dvh - 84px); }
+  .tv { --antenna: 22px; max-width: max(240px, 100vh - 84px); }
+}
+@media (min-width: 560px) and (min-height: 600px) and (max-height: 659px) and (max-aspect-ratio: 11/10) {
+  .tv { --antenna: 22px; max-width: calc(100vh - 310px); }
 }
 @media (max-height: 600px) and (max-width: 599px) {
   #work { padding-block: 9px; }
@@ -931,6 +949,7 @@ footer a:hover { color: var(--accent); }
   .pointer { animation: click-hint 3.5s ease-in-out infinite; }
   .portrait:hover { rotate: 2deg; scale: 1.03; }
   .arrived { animation: arrive .48s cubic-bezier(.2,.75,.25,1) backwards; }
+  #work .arrived { animation-name: project-fade; }
   .timeline h3.arrived::after { animation: underline .65s ease .18s backwards; }
   .computer svg { animation: float 4s ease-in-out infinite; }
   @supports (animation-timeline: view()) {
@@ -939,6 +958,7 @@ footer a:hover { color: var(--accent); }
 }
 @keyframes drift { to { translate: 0 -40%; transform: rotate(32deg); } }
 @keyframes arrive { from { opacity: .65; transform: translateY(12px); } }
+@keyframes project-fade { from { opacity: .65; } }
 @keyframes underline { from { transform: scaleX(0); } }
 @keyframes float { 50% { translate: 0 -7px; rotate: 1deg; } }
 :root:has(dialog[open]) :is(.christmas, .santa, .christmas-tree, .fireworks, .halloween, .halloween-lanterns) *,
@@ -964,7 +984,7 @@ footer a:hover { color: var(--accent); }
   border-radius: 20px;
   box-shadow: 5px 6px var(--ink);
 }
-.motion-prompt::backdrop { background: color-mix(in srgb, var(--ink) 50%, transparent); }
+.motion-prompt::backdrop { background: var(--ink); opacity: .5; }
 .motion-prompt svg { color: var(--cat-fur); width: 60px; margin: 0 auto 12px; background: var(--accent); border-radius: 12px; }
 .motion-prompt h2 { font-size: clamp(28px, 7vw, 40px); }
 .motion-prompt p { font-size: 16px; margin-block: 14px 24px; text-wrap: pretty; }

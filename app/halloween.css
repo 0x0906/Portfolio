@@ -245,7 +245,7 @@
 }
 .flying-witch {
   --cloak: #8556cd;
-  width: min(15dvh, clamp(65px, 7.4vw, 116px));
+  width: var(--holiday-rider-width);
   filter: drop-shadow(0 1px 2px #ffc18873);
 }
 .flying-witch + .flying-witch {

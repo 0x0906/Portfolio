@@ -5,6 +5,7 @@ import { createPortal } from "react-dom";
 import dynamic from "next/dynamic";
 import { useMotion } from "./motion";
 import PalettePicker from "./palette-picker";
+import { SiteStats } from "./site-stats";
 import Cat from "./cat";
 import Yarn from "./yarn";
 import Halloween, { Pumpkin } from "./halloween";
@@ -29,7 +30,7 @@ function useHoliday() {
   return holiday;
 }
 
-export default function Hero() {
+export default function Hero({ showStats }: { showStats: boolean }) {
   const { enabled, toggle } = useMotion();
   const holiday = useHoliday();
   const masthead = useRef<HTMLDivElement>(null);
@@ -115,7 +116,7 @@ export default function Hero() {
             <svg className="bubble" viewBox="0 0 180 94" fill="currentColor" aria-hidden="true">
               <path stroke="var(--ink)" strokeWidth="4" d="M14 3H166V9H173V16H178V54H173V61H166V67H54V73H46V79H38V85H30V91H18V83H24V67H14V61H7V54H2V16H7V9H14Z"/>
             </svg>
-            <span>Say hi!</span>
+            <span>Let’s talk</span>
             <svg className="pointer" viewBox="0 0 28 32" aria-hidden="true">
               <path fill="white" stroke="var(--ink)" strokeWidth="2" d="M2 2H5V5H8V8H11V11H14V14H17V17H20V20H14V23H16V26H18V29H12V26H10V23H8V20H6V23H4V25H2Z"/>
               <path stroke="var(--ink)" strokeWidth="2" d="M14 5L18 1M19 10H26M9 1V-4"/>
@@ -165,6 +166,7 @@ export default function Hero() {
           </button>
         </div>
       </section>
+      {showStats && <SiteStats />}
     </div>
   );
 }

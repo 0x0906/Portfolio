@@ -17,9 +17,9 @@ function About() {
         </div>
         <h2 id="about-title">About me</h2>
         <div className="bio-story">
-          <p>I got into software development while studying computer science. As I started building my own apps, I became curious about what happens on the server after someone clicks a link.</p>
-          <p>That’s what I enjoyed about building TrimURL, my URL shortener. I wanted to track clicks without slowing people down, so I made the server redirect visitors first and record the click afterward.</p>
-          <p>I finished my MCA at Madurai Kamaraj University in June 2026. I’m looking for a junior backend role where I can build APIs and learn from other developers.</p>
+          <p>I’m a backend developer based in Tamil Nadu, India. I started building apps during my B.Sc. in Computer Science at Mannar Thirumalai Naicker College. In 2026, I earned my second degree, a Master of Computer Applications (MCA), from Madurai Kamaraj University.</p>
+          <p>I got into backend development because I wanted to understand what happens on the server after someone clicks a link. For TrimURL, my URL shortener, I wanted to track clicks without making visitors wait. I made the server send the redirect first and log the click afterward.</p>
+          <p>I’m looking for a junior backend role where I can build APIs and learn from other developers.</p>
         </div>
         <a className="download" href="/Vignesh_M_Resume.pdf" download>
           <svg width="22" height="22" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
@@ -89,7 +89,7 @@ export default function Home() {
   return (
     <>
       <a className="skip" href="#work">Skip to projects</a>
-      <Hero />
+      <Hero showStats={process.env.NODE_ENV === "development" || !!process.env.DATABASE_URL} />
       <ScrollEffects />
       <main>
         <Projects />

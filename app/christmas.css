@@ -128,7 +128,7 @@
   .santa { left: 0; }
   .christmas-tree { right: 0; }
 }
-:root[data-holiday="christmas"] .pixel-field { opacity: .65; }
+:root[data-holiday="christmas"] .pixel-field { opacity: .117; }
 /* Keep the flight above section backgrounds and below the readable content. */
 :root[data-holiday="christmas"] {
   .masthead { isolation: auto; }
@@ -147,7 +147,7 @@
   position: absolute;
   top: 0;
   left: 0;
-  width: clamp(152px, min(22vw, 28dvh), 340px);
+  width: var(--holiday-vehicle-width);
   aspect-ratio: 182 / 56;
   opacity: 0;
 }

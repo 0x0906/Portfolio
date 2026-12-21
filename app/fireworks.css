@@ -16,12 +16,84 @@
   rotate: 6deg;
   scale: 1.1;
 }
-:root[data-holiday="new-year"] .masthead { z-index: 2; }
-:root[data-holiday="new-year"] .wrap { position: relative; z-index: 2; }
+:root[data-holiday="new-year"] .masthead { isolation: auto; }
+:root[data-holiday="new-year"] .hero-pixels { z-index: 0; }
+:root[data-holiday="new-year"] :is(.wrap, .site-stats, .footer-mouse) { z-index: 2; }
+:root[data-holiday="new-year"] .wrap { position: relative; }
 .fireworks { pointer-events: none; user-select: none; }
+.new-year-sky {
+  position: fixed;
+  inset: 0;
+  overflow: clip;
+  z-index: 1;
+}
+.flying-plane {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  width: var(--holiday-vehicle-width);
+  opacity: 0;
+}
+.plane-art { flex: none; width: var(--holiday-rider-width); overflow: visible; }
+.plane-tow {
+  display: flex;
+  align-items: center;
+  container-type: inline-size;
+  flex: 1;
+  margin-right: -2px;
+  transform-origin: right center;
+}
+.plane-tow svg { width: 14%; overflow: visible; }
+.plane-banner {
+  position: relative;
+  width: 86%;
+  padding: 5.6cqw 2cqw 5.6cqw 6cqw;
+  background: #17223c;
+  color: #17223c;
+  text-align: center;
+  font-size: 10.1cqw;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -.045em;
+  white-space: nowrap;
+  clip-path: polygon(0 10%, 100% 10%, 100% 90%, 0 90%, 5% 50%);
+}
+.plane-banner::before {
+  content: "";
+  position: absolute;
+  inset: 1.6cqw 1cqw 1.6cqw 1.5cqw;
+  clip-path: inherit;
+  background: #ffda51;
+  box-shadow: inset 0 4cqw #fff1a1, inset 0 -4cqw #ffab25;
+}
+.plane-banner::after {
+  position: relative;
+  display: block;
+  content: "Welcome " var(--new-year) "!";
+}
+/* Only undo the reflection of the lettering on westbound flights. */
+.return-flight .plane-banner::after { transform: scaleX(-1); }
+.plane-propeller, .pilot-scarf, .pilot-hand { transform-box: fill-box; }
+.plane-propeller {
+  transform-origin: center;
+  animation: propeller-spin .16s linear infinite;
+}
+.pilot-hand { transform-origin: bottom; animation: pilot-wave 3.6s ease-in-out infinite; }
+.pilot-scarf { transform-origin: right; animation: scarf-flutter .42s ease-in-out infinite alternate; }
+:root:has(dialog[open]) .flying-plane * { animation-play-state: paused; }
+@keyframes propeller-spin {
+  25%, 75% { transform: scaleY(.12); }
+  50% { transform: scaleY(-1); }
+}
+@keyframes pilot-wave {
+  12%, 28%, 44% { transform: rotate(-32deg); }
+  20%, 36% { transform: rotate(8deg); }
+}
+@keyframes scarf-flutter { to { transform: rotate(-12deg); } }
+@media print { .new-year-sky { display: none; } }
 .fireworks canvas, .confetti { position: fixed; inset: 0; }
 .fireworks canvas {
-  z-index: 1;
+  z-index: 0;
   width: 100%;
   height: 100%;
   /* Keep the canvas backing store stable as mobile browser bars slide away. */
@@ -70,6 +142,7 @@
   width: 4px;
   height: calc(var(--size) * 2.5);
   border-radius: 4px;
+  background: var(--confetti);
   background: linear-gradient(var(--confetti), color-mix(in srgb, var(--confetti) 30%, white), var(--confetti));
 }
 :root:not([data-motion="on"]) .fireworks { display: none; }

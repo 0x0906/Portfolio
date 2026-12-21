@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   description: "I build backend services with Node.js, TypeScript and PostgreSQL. View my projects, experience and resume.",
 };
 
-export const viewport: Viewport = { themeColor: "#fafbf7" };
+export const viewport: Viewport = { colorScheme: "only light", themeColor: "#fafbf7" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -44,7 +44,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               delete root.dataset.holiday;
             }
             if (root.dataset.holiday === "new-year") {
-              root.style.setProperty("--new-year", JSON.stringify(String(now.getFullYear() + (december ? 1 : 0))));
+              root.style.setProperty("--new-year", JSON.stringify(String(now.getFullYear() + (januaryFirst ? 0 : 1))));
             } else {
               root.style.removeProperty("--new-year");
             }

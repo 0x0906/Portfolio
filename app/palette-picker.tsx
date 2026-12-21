@@ -24,7 +24,7 @@ export default function PalettePicker({ onPreview }: { onPreview: () => void }) 
   const [choice, setChoice] = useState<Palette>(defaultPalette);
 
   useEffect(() => {
-    const color = getComputedStyle(document.body).backgroundColor;
+    const color = getComputedStyle(document.documentElement).getPropertyValue("--paper").trim();
     document.querySelector('meta[name="theme-color"]')?.setAttribute("content", color);
   }, [choice]);
 

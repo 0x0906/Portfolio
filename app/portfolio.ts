@@ -47,6 +47,7 @@ export const skills = {
   Backend: ["Node.js", "Express", "REST APIs", "Zod", "JWT", "Better Auth"],
   Databases: ["PostgreSQL", "Drizzle ORM", "Indexing", "LRU caching"],
   Tools: ["Vitest", "Supertest", "Git", "Docker", "Linux", "Bash", "Vercel", "Render"],
+  "AI tools": ["ChatGPT", "Claude", "Gemini", "Codex", "Antigravity", "Ollama"],
 };
 
 export const training = [

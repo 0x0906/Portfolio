@@ -13,27 +13,6 @@ export default function ScrollEffects() {
   const seen = useRef(new WeakSet<Element>());
 
   useEffect(() => {
-    const work = document.getElementById("work");
-    if (!work) return;
-
-    let previousY = window.scrollY;
-    const alignProjects = () => {
-      const distance = window.scrollY - previousY;
-      previousY = window.scrollY;
-      const { top, height } = work.getBoundingClientRect();
-      const gap = Math.abs(top);
-
-      // Only settle when approaching a single-screen project. Let users scroll
-      // away freely and read expanded details at any position.
-      if (gap < 1 || gap > innerHeight * .2 || gap >= Math.abs(top + distance)) return;
-      if (height > innerHeight + 1 || work.querySelector("details[open]")) return;
-      work.scrollIntoView({ block: "start", behavior: enabled ? "smooth" : "instant" });
-    };
-    document.addEventListener("scrollend", alignProjects);
-    return () => document.removeEventListener("scrollend", alignProjects);
-  }, [enabled]);
-
-  useEffect(() => {
     if (!enabled || !("IntersectionObserver" in window)) return;
 
     const observer = new IntersectionObserver(entries => {

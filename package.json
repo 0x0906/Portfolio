@@ -6,7 +6,10 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "next typegen && tsc --noEmit",
+    "test:production": "node --test scripts/production.test.mjs",
+    "stats:setup": "node --experimental-strip-types scripts/setup-stats.mjs",
+    "stats:test": "node --experimental-strip-types --test scripts/stats.test.mjs"
   },
   "dependencies": {
     "next": "16.5.1",
