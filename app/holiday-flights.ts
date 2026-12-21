@@ -130,6 +130,8 @@ export function startFlights(sky: HTMLElement) {
       const animation = target.animate(frames, {
         duration: seconds * 1000 / iterations, iterations,
         delay: delay * 1000, endDelay: (period - seconds) * 1000,
+        // Keep the sleigh outside the viewport between passes so its moving parts can rest.
+        fill: kind === "sleigh" ? "forwards" : "none",
       });
       flights.set(target, animation);
       if (paused) animation.pause();
@@ -155,6 +157,7 @@ export function startFlights(sky: HTMLElement) {
     }
     animation.onfinish = () => {
       if (flights.get(el) !== animation) return;
+      if (kind === "sleigh") animation.cancel();
       if (kind === "plane") {
         // Keep the banner close to level, even when crossing a tall phone.
         const altitude = planeAltitude(el);

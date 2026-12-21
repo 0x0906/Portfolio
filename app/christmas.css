@@ -21,19 +21,12 @@
   flex: 1 0 0;
   min-width: 0;
 }
-.bulb-glow { opacity: 0; }
-:root[data-motion="on"] .bulb,
-:root[data-motion="on"] .bulb-glow {
-  animation: christmas-blink 2.6s ease-in-out var(--blink-delay) infinite;
+:root[data-motion="on"] .christmas-lights:not([data-hidden]) .bulb {
+  animation: christmas-blink 2.6s steps(5) var(--blink-delay) infinite;
 }
-:root[data-motion="on"] .bulb-glow { animation-name: christmas-glow; }
 @keyframes christmas-blink {
   0%, 32%, 100% { opacity: 1; }
   48%, 75% { opacity: .28; }
-}
-@keyframes christmas-glow {
-  0%, 32%, 100% { opacity: .28; }
-  48%, 75% { opacity: 0; }
 }
 [data-holiday] .hero .hero-tools { width: 100%; align-items: center; }
 .holiday-greeting {
@@ -75,8 +68,8 @@
 :root[data-holiday="christmas"] .hero-tools { position: relative; }
 .santa, .christmas-tree {
   position: absolute;
-  bottom: calc(100% + 4dvh);
-  width: min(14cqw, 17dvh, 184px);
+  bottom: calc(100% + 4svh);
+  width: min(14cqw, 17svh, 184px);
   fill: #122039;
   overflow: visible;
   pointer-events: none;
@@ -88,8 +81,8 @@
 .tree-star { transform-origin: 21px 5px; }
 :root[data-motion="on"] .masthead:not([data-offscreen]) {
   .santa-wave { animation: santa-wave 5s ease-in-out infinite; }
-  .tree-light { animation: tree-twinkle 2.4s ease-in-out infinite; }
-  .tree-star { animation: star-glow 3.2s ease-in-out infinite alternate; }
+  .tree-light { animation: tree-twinkle 2.4s steps(5) infinite; }
+  .tree-star { animation: star-glow 3.2s steps(24) infinite alternate; }
 }
 @keyframes santa-wave {
   0%, 34%, 100% { rotate: 0deg; }
@@ -112,7 +105,7 @@
     gap: 18px 12px;
   }
   .christmas-greeting { grid-column: 1 / -1; width: max-content; margin: auto; }
-  .santa, .christmas-tree { bottom: 0; width: min(21cqw, 13dvh, (100cqw - 180px) / 2); }
+  .santa, .christmas-tree { bottom: 0; width: min(21cqw, 13svh, (100cqw - 180px) / 2); }
   .santa { left: -2cqw; }
   .christmas-tree { right: -2cqw; }
 }
@@ -124,7 +117,7 @@
 @media (max-height: 519px), (max-width: 600px) and (orientation: landscape) {
   :root[data-holiday="christmas"] .intro { max-width: 64cqw; }
   :root[data-holiday="christmas"] .role { font-size: clamp(19px, 7cqw, 25px); }
-  .santa, .christmas-tree { bottom: calc(100% + 2dvh); width: min(16cqw, 16dvh); }
+  .santa, .christmas-tree { bottom: calc(100% + 2svh); width: min(16cqw, 16svh); }
   .santa { left: 0; }
   .christmas-tree { right: 0; }
 }
@@ -135,13 +128,12 @@
   .hero, .footer-mouse, .mouse-reply { z-index: 1; }
   .about, :is(#work, .quotes, footer) > .wrap { position: relative; z-index: 1; }
 }
-.christmas-sky, .snowfall {
+.christmas-sky {
   position: fixed;
   inset: 0;
   pointer-events: none;
   overflow: clip;
 }
-.snowfall { z-index: 4; }
 .christmas-sky { z-index: 0; opacity: .78; }
 .flying-sleigh, .sleigh-gift {
   position: absolute;
@@ -154,6 +146,7 @@
 .sleigh-gift { display: grid; place-items: center; }
 .sleigh-gift svg { width: clamp(16px, 11%, 32px); }
 .flying-sleigh svg { width: 100%; }
+.flying-sleigh[data-hidden] * { animation-play-state: paused; }
 .flying-sleigh .santa-wave { animation: santa-wave 3.8s ease-in-out infinite; }
 .reindeer { animation: reindeer-bound .78s ease-in-out infinite; }
 .hind-legs, .forelegs {
@@ -180,47 +173,7 @@
   0%, 70%, 100% { opacity: 0; }
   35% { opacity: 1; }
 }
-.snowfall :is(.snow-crystal, .snow-powder) {
-  position: absolute;
-  top: -30px;
-  left: clamp(24px, var(--position), 100% - 24px);
-  --swing: clamp(-5vw, var(--drift), 5vw);
-  animation: snow-fall var(--fall) linear infinite,
-             snow-sway var(--sway) ease-in-out infinite alternate;
-  animation-delay: var(--phase);
-}
-.snow-powder {
-  border-radius: 58% 42% 65% 35% / 44% 63% 37% 56%;
-  background: radial-gradient(ellipse at 42% 36%, #fff 34%, #e3f3ff 56%, #8dbbe1 85%);
-  box-shadow: 0 0 1px #4576a8, 0 1px 3px #558ccc88;
-  opacity: .94;
-}
-.snow-powder:nth-of-type(odd) { border-radius: 45% 60% 42% 64%; }
-.snowfall i.snow-powder { opacity: .76; }
-.snow-crystal { opacity: .84; }
-.snow-crystal svg {
-  width: 100%;
-  filter: drop-shadow(0 1px 1px #4785ba77);
-  animation: snow-flutter var(--sway) ease-in-out var(--phase) infinite alternate;
-}
-@keyframes snow-flutter {
-  from { transform: rotateX(-32deg) rotateY(10deg); }
-  to { transform: rotateX(20deg) rotateY(36deg); }
-}
-@keyframes snow-fall {
-  to { transform: translateY(calc(100vh + 60px)) rotate(var(--spin)); }
-}
-@keyframes snow-sway {
-  from { translate: calc(-50% - var(--swing)) 0; }
-  to { translate: calc(-50% + var(--swing)) 0; }
-}
-@media (max-width: 1024px) {
-  .snowfall span:nth-of-type(n+20), .snowfall i:nth-of-type(n+19) { display: none; }
-}
-@media (max-width: 760px), (max-height: 500px) {
-  .snowfall span:nth-of-type(n+14), .snowfall i:nth-of-type(n+13) { display: none; }
-}
-:root:not([data-motion="on"]) :is(.snowfall, .christmas-sky) { display: none; }
+:root:not([data-motion="on"]) .christmas-sky { display: none; }
 @media print {
   .christmas, .christmas-hat, .party-hat, .holiday-greeting, .fireworks { display: none; }
 }

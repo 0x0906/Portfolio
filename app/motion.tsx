@@ -1,6 +1,6 @@
 ﻿"use client";
 
-import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
+import { createContext, useContext, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { PageLoader, usePageLoad } from "./page-loader";
 
 const key = "portfolio-motion";
@@ -17,7 +17,8 @@ export function MotionProvider({ children }: { children: ReactNode }) {
     setEnabled(value);
   }
 
-  useEffect(() => {
+  // Apply motion preferences before the first frame without the loader.
+  useLayoutEffect(() => {
     if (!load.ready) return;
     delete document.documentElement.dataset.booting;
     const popup = dialog.current!;

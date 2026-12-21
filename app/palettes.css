@@ -141,7 +141,7 @@
   .paint-button { padding: 4px; }
   .paint-button span { display: none; }
 }
-html:has(.palette-picker[open]) { overflow: hidden; }
+html:has(.palette-picker[open]) { overflow: hidden; scrollbar-gutter: stable; }
 .palette-picker {
   margin: auto;
   padding: 0;

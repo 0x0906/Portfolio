@@ -30,9 +30,20 @@ function About() {
   return (
     <section className="about wrap" id="about" aria-labelledby="about-title">
       <div className="bio">
-        <div className="portrait">
-          <Image src={portrait} alt="Vignesh" fill placeholder="blur" sizes="(max-width: 760px) min(61vw, 300px), min(34vw, 360px)" />
-        </div>
+        <figure className="portrait">
+          <Image src={portrait} alt="Portrait of Vignesh" fill placeholder="blur" sizes="(max-width: 760px) min(61vw, 300px), min(34vw, 360px)" />
+          <figcaption>
+            <span className="sr-only">Vignesh M</span>
+            <svg viewBox="0 -1 174 44" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M3 14C14 -1 16 6 15 16L14 31C20 21 31 6 40 3"/>
+              <path d="M34 16Q24 36 40 22M37 10l1 -1"/>
+              <path d="M50 18C48 11 37 20 39 26Q42 31 51 16C48 28 42 44 36 39Q32 35 50 26L60 17"/>
+              <path d="M60 16L55 28Q73 4 67 23Q64 33 75 22C91 11 75 14 74 23Q73 35 92 16C88 18 99 29 87 28Q83 27 92 25Q109 17 109 7C108 0 101 11 97 28Q111 7 108 22Q106 32 119 23"/>
+              <path d="M126 29Q135 6 142 5L138 25Q150 6 159 4C157 11 146 39 170 21"/>
+              <path d="M55 36Q102 29 160 32Q145 32 129 35" stroke="var(--primary)" strokeWidth="1.8"/>
+            </svg>
+          </figcaption>
+        </figure>
         <h2 id="about-title">About me</h2>
         <div className="bio-story">
           <p>I’m a backend developer based in Tamil Nadu, India. I started building apps during my B.Sc. in Computer Science at Mannar Thirumalai Naicker College. In 2026, I earned my second degree, a Master of Computer Applications (MCA), from Madurai Kamaraj University.</p>

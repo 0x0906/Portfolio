@@ -1,6 +1,6 @@
 ﻿"use client";
 
-import { useEffect, useState, useRef } from "react";
+import { memo, useEffect, useState, useRef } from "react";
 import { createPortal } from "react-dom";
 import dynamic from "next/dynamic";
 import { useMotion } from "./motion";
@@ -12,7 +12,7 @@ import Halloween, { Pumpkin } from "./halloween";
 import "./christmas.css";
 import "./fireworks.css";
 
-const Christmas = dynamic(() => import("./christmas"));
+const Christmas = memo(dynamic(() => import("./christmas")));
 const Fireworks = dynamic(() => import("./fireworks"));
 
 function useHoliday() {
@@ -42,31 +42,42 @@ export default function Hero({ showStats }: { showStats: boolean }) {
       stage.toggleAttribute("data-offscreen", !entry.isIntersecting);
     }, { threshold: [0, .8] });
     observer.observe(stage);
+    if (!enabled) return () => observer.disconnect();
     const cat = stage.querySelector<HTMLElement>(".cat")!;
     let frame = 0;
     let pointer: PointerEvent;
+    let bounds: DOMRect | undefined;
+    function invalidate() {
+      bounds = undefined;
+    }
 
     function update() {
       frame = 0;
-      const box = cat.getBoundingClientRect();
+      const box = bounds ??= cat.getBoundingClientRect();
       const x = (pointer.clientX - box.left) / box.width - .5;
       const y = (pointer.clientY - box.top) / box.height - .53;
       const distance = Math.max(.55, Math.hypot(x, y));
-      cat.style.setProperty("--x", String(x / distance));
-      cat.style.setProperty("--y", String(y / distance));
+      const face = cat.querySelector<SVGGElement>(".face");
+      const pupils = cat.querySelector<SVGGElement>(".pupils");
+      if (face) face.style.translate = `${(2 * x / distance).toFixed(2)}px ${(y / distance).toFixed(2)}px`;
+      if (pupils) pupils.style.translate = `${(4 * x / distance).toFixed(2)}px ${(3 * y / distance).toFixed(2)}px`;
     }
 
     function follow(event: PointerEvent) {
-      if (!enabled || event.pointerType === "touch") return;
+      if (event.pointerType === "touch") return;
       pointer = event;
       if (!frame) frame = requestAnimationFrame(update);
     }
     function reset() {
       cancelAnimationFrame(frame);
       frame = 0;
-      cat.style.removeProperty("--x");
-      cat.style.removeProperty("--y");
+      invalidate();
+      cat.querySelectorAll<SVGGElement>(".face, .pupils").forEach(part => part.style.removeProperty("translate"));
     }
+    const size = new ResizeObserver(invalidate);
+    size.observe(stage);
+    size.observe(cat);
+    window.addEventListener("scroll", invalidate, { passive: true });
     stage.addEventListener("pointermove", follow);
     stage.addEventListener("pointerdown", follow);
     stage.addEventListener("pointerleave", reset);
@@ -74,6 +85,8 @@ export default function Hero({ showStats }: { showStats: boolean }) {
     window.addEventListener("blur", reset);
     return () => {
       observer.disconnect();
+      size.disconnect();
+      window.removeEventListener("scroll", invalidate);
       reset();
       stage.removeEventListener("pointermove", follow);
       stage.removeEventListener("pointerdown", follow);

@@ -1,17 +1,23 @@
 ﻿"use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Arrow } from "./art";
+import { useMotion } from "./motion";
 import { projects } from "./portfolio";
 import ProjectPreview from "./project-preview";
 
 export default function Projects() {
+  const { enabled } = useMotion();
   const [active, setActive] = useState(0);
   const [hasSwitched, setHasSwitched] = useState(false);
   const project = projects[active];
 
+  useEffect(() => {
+    if (!enabled) setHasSwitched(false);
+  }, [enabled]);
+
   function switchChannel(step: number) {
-    setHasSwitched(true);
+    setHasSwitched(enabled);
     setActive((current) => (current + step + projects.length) % projects.length);
   }
 

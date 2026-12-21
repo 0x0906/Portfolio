@@ -76,27 +76,27 @@
   [data-holiday] .hero-bottom:has(.site-stats) { row-gap: 5px; }
 }
 
-.hero:has(.site-stats) { padding-bottom: clamp(16px, 3.1dvh, 40px); }
+.hero:has(.site-stats) { padding-bottom: clamp(16px, 3.1svh, 40px); }
 .hero:has(.site-stats) h1 { margin-bottom: .15em; }
-.hero:has(.site-stats) .intro { padding-top: clamp(6px, 1.1dvh, 14px); }
+.hero:has(.site-stats) .intro { padding-top: clamp(6px, 1.1svh, 14px); }
 .hero:has(.site-stats) .role { margin-bottom: .22em; }
 @media (max-width: 760px) and (orientation: portrait) {
   .hero:has(.site-stats) h1 { margin-bottom: .28em; }
 }
 @media (orientation: landscape) and (max-height: 740px) {
-  .hero:has(.site-stats) h1 { font-size: min(23.5cqw, 30dvh); }
-  .hero:has(.site-stats) .cat { width: min(31cqw, 35dvh); }
-  .hero:has(.site-stats) .status { width: min(12.6cqw, 17dvh); font-size: min(2cqw, 2.8dvh); }
+  .hero:has(.site-stats) h1 { font-size: min(23.5cqw, 30svh); }
+  .hero:has(.site-stats) .cat { width: min(31cqw, 35svh); }
+  .hero:has(.site-stats) .status { width: min(12.6cqw, 17svh); font-size: min(2cqw, 2.8svh); }
 }
 @media (orientation: landscape) and (min-height: 561px) and (max-height: 659px) {
-  .hero:has(.site-stats) .cat { width: min(30cqw, 30dvh); }
-  .hero:has(.site-stats) h1 { font-size: min(23.5cqw, 26dvh); }
+  .hero:has(.site-stats) .cat { width: min(30cqw, 30svh); }
+  .hero:has(.site-stats) h1 { font-size: min(23.5cqw, 26svh); }
   .hero:has(.site-stats) .intro { max-width: 64cqw; font-size: 14px; }
   .hero:has(.site-stats) .role { font-size: 28px; }
 }
 @media (orientation: landscape) and (max-height: 560px) {
-  .hero:has(.site-stats) { padding-block: 6dvh 12px; }
-  .hero:has(.site-stats) .cat { width: min(30cqw, 31dvh); }
+  .hero:has(.site-stats) { padding-block: 6svh 12px; }
+  .hero:has(.site-stats) .cat { width: min(30cqw, 31svh); }
   .hero:has(.site-stats) .stage .cat span {
     left: 103%;
     top: 4%;
@@ -105,7 +105,7 @@
     rotate: 7deg;
   }
   .hero:has(.site-stats) .pet-arrow { right: 60%; top: 98%; rotate: none; }
-  .hero:has(.site-stats) h1 { font-size: min(23.5cqw, 24dvh); }
+  .hero:has(.site-stats) h1 { font-size: min(23.5cqw, 24svh); }
   .hero:has(.site-stats) .intro { padding-top: 3px; }
 }
 @media (orientation: landscape) and (max-width: 500px) and (max-height: 350px) {
