@@ -21,9 +21,9 @@ function bannerWave() {
   });
 }
 
-// Sample a new path once per crossing. Viewport units keep the route responsive
-// while the browser interpolates the transforms, including during a scroll.
-function crossing(kind: Flyer, direction: number, start: number, end: number, width: number) {
+// Keep altitude fixed in pixels for this pass. Mobile browser bars can resize
+// the visible viewport in a single frame during a fast scroll.
+function crossing(kind: Flyer, direction: number, start: number, end: number, width: number, height: number) {
   const route = routes[kind];
   const overCat = (kind === "witch" || kind === "sleigh" || kind === "plane") && start < 13;
   const phase = overCat ? Math.PI / 2 : Math.random() * Math.PI * 2;
@@ -49,7 +49,7 @@ function crossing(kind: Flyer, direction: number, start: number, end: number, wi
     if (kind === "plane") {
       // Follow the flight path a banner length behind the plane. The parent's
       // bank and horizontal reflection are already applied to the tow.
-      const climb = slope * innerHeight / 100;
+      const climb = slope * height / 100;
       const angle = Math.atan2(climb, travel) * 180 / Math.PI;
       const pitch = route.bank * Math.tanh(angle / route.bank);
       angles.push(pitch);
@@ -63,10 +63,11 @@ function crossing(kind: Flyer, direction: number, start: number, end: number, wi
     const left = kind === "sleigh" || kind === "plane"
       ? `calc(${x * 100}vw - ${(1 - x) * 100}%)`
       : `calc(${x * 116 - 8}vw - 50%)`;
-    // Protect the pilot and wheels when the phone rotates during a pass.
-    const center = kind === "plane" ? `clamp(30px, ${y}dvh, 100dvh - 30px)` : `${y}dvh`;
+    // Keep riders in view if the phone rotates to landscape mid-flight.
+    const altitude = y * height / 100;
+    const center = `min(${kind === "plane" ? Math.max(30, altitude) : altitude}px, 100svh - 30px)`;
     frames.push({
-      transform: `translate(${left}, calc(${center} - 50%)) rotate(${tilt}deg) scale(${direction * scale}, ${scale})`,
+      transform: `translate3d(${left}, calc(${center} - 50%), 0) rotate(${tilt}deg) scale(${direction * scale}, ${scale})`,
       opacity: Math.min(1, t * 9, (1 - t) * 9) * (kind === "ghost" ? .8 : 1),
     });
   }
@@ -74,19 +75,19 @@ function crossing(kind: Flyer, direction: number, start: number, end: number, wi
 }
 
 // Pick a clear band once per pass, without measuring the page during flight.
-function planeAltitude(plane: HTMLElement) {
+function planeAltitude(plane: HTMLElement, height: number) {
   const obstacles = document.querySelectorAll(
     ".cat, .pet-arrow, .say-hi, .status, #name, .intro, .hero-tools, .site-stats, " +
     "main h2, .tv, .project-copy, .bio, .skills, .record, .certificates, " +
     ".quote-inner, footer .wrap, .footer-mouse"
   );
   const boxes = Array.from(obstacles, node => node.getBoundingClientRect())
-    .filter(box => box.bottom > 0 && box.top < innerHeight);
-  const clearance = plane.offsetHeight / 2 + innerHeight * .04;
+    .filter(box => box.bottom > 0 && box.top < height);
+  const clearance = plane.offsetHeight / 2 + height * .04;
   let best = 10;
   let lowest = Infinity;
   for (let altitude = 10; altitude <= 90; altitude += 5) {
-    const y = innerHeight * altitude / 100;
+    const y = height * altitude / 100;
     let cost = Math.random() * innerWidth * 2;
     for (const box of boxes) {
       const overlap = Math.min(box.bottom, y + clearance) - Math.max(box.top, y - clearance);
@@ -102,7 +103,7 @@ function planeAltitude(plane: HTMLElement) {
 
 // The gift has the same bounds as the sleigh. Freeze its release frame, then
 // offset the parcel to Santa's sack before applying the throw in screen space.
-function giftDrop(release: Keyframe, direction: number) {
+function giftDrop(release: Keyframe, direction: number, height: number) {
   const spin = (Math.random() - .5) * 240;
   const drift = direction * (2 + Math.random() * 4);
   const fall = 21 + Math.random() * 8;
@@ -111,7 +112,7 @@ function giftDrop(release: Keyframe, direction: number) {
     const x = drift * t;
     const y = (fall + 13) * t * t - 13 * t;
     return {
-      transform: `translate(${x}vw, ${y}dvh) ${release.transform} translate(-33%, -14%) rotate(${spin * t}deg)`,
+      transform: `translate3d(${x}vw, ${y * height / 100}px, 0) ${release.transform} translate(-33%, -14%) rotate(${spin * t}deg)`,
       opacity: Math.min(1, t * 12, (1 - t) * 1.55),
     };
   });
@@ -119,13 +120,14 @@ function giftDrop(release: Keyframe, direction: number) {
 
 export function startFlights(sky: HTMLElement) {
   const flights = new Map<HTMLElement, Animation>();
+  const initialHeight = sky.clientHeight;
   let paused = document.hidden || !!document.querySelector("dialog[open]");
 
-  function fly(el: HTMLElement, kind: Flyer, direction: number, delay: number, start: number, end: number) {
+  function fly(el: HTMLElement, kind: Flyer, direction: number, delay: number, start: number, end: number, skyHeight = initialHeight) {
     const { period, duration } = routes[kind];
-    if (kind === "plane") el.classList.toggle("return-flight", direction < 0);
     const seconds = duration * (.86 + Math.random() * .24) * (innerWidth < 600 ? .8 : 1);
-    const { frames: path, tow } = crossing(kind, direction, start, end, kind === "plane" ? el.offsetWidth : 0);
+    const { frames: path, tow } = crossing(kind, direction, start, end, kind === "plane" ? el.offsetWidth : 0, skyHeight);
+    if (kind === "plane") el.classList.toggle("return-flight", direction < 0);
     function animate(target: HTMLElement, frames: Keyframe[], iterations = 1) {
       const animation = target.animate(frames, {
         duration: seconds * 1000 / iterations, iterations,
@@ -147,7 +149,7 @@ export function startFlights(sky: HTMLElement) {
       gifts.forEach((gift, i) => {
         const index = Math.round((.31 + i * .16 + Math.random() * .035) * (path.length - 1));
         const release = seconds * index / (path.length - 1);
-        const drop = gift.animate(giftDrop(path[index], direction), {
+        const drop = gift.animate(giftDrop(path[index], direction, skyHeight), {
           delay: (delay + release) * 1000,
           duration: 1700 + Math.random() * 500,
         });
@@ -157,16 +159,18 @@ export function startFlights(sky: HTMLElement) {
     }
     animation.onfinish = () => {
       if (flights.get(el) !== animation) return;
+      // Adopt a resized screen only between passes, while the rider is out of view.
+      const nextHeight = sky.clientHeight;
       if (kind === "sleigh") animation.cancel();
       if (kind === "plane") {
         // Keep the banner close to level, even when crossing a tall phone.
-        const altitude = planeAltitude(el);
-        fly(el, kind, -direction, 0, altitude, altitude + Math.random() * 4 - 2);
+        const altitude = planeAltitude(el, nextHeight);
+        fly(el, kind, -direction, 0, altitude, altitude + Math.random() * 4 - 2, nextHeight);
         return;
       }
       // Leave enough space for the last parcel to fade before the bottom edge.
       const height = () => 13 + Math.random() * (kind === "sleigh" ? 48 : 74);
-      fly(el, kind, -direction, 0, height(), height());
+      fly(el, kind, -direction, 0, height(), height(), nextHeight);
     };
   }
 
@@ -186,7 +190,7 @@ export function startFlights(sky: HTMLElement) {
 
   const plane = sky.querySelector<HTMLElement>(".flying-plane");
   if (plane) {
-    const height = innerWidth > innerHeight && innerHeight > 560 ? 8 : 10;
+    const height = innerWidth > initialHeight && initialHeight > 560 ? 8 : 10;
     fly(plane, "plane", 1, -.9, height, height);
   }
 

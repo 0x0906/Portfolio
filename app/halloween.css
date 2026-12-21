@@ -19,6 +19,7 @@
   inset: 0;
   overflow: clip;
   pointer-events: none;
+  transition: opacity .25s ease-out;
 }
 :root[data-holiday="halloween"] .hero-pixels {
   background:
@@ -218,6 +219,8 @@
   inset: 0;
   width: 100%;
   height: 100%;
+  /* Avoid clearing the smoke canvas as the browser toolbar moves. */
+  height: 100lvh;
   pointer-events: none;
 }
 .halloween-smoke:not([data-active]) {
@@ -250,7 +253,7 @@
 }
 .flying-witch + .flying-witch {
   --cloak: #278e8a;
-  width: min(13dvh, clamp(54px, 6.5vw, 96px));
+  width: min(13svh, clamp(54px, 6.5vw, 96px));
 }
 .witch-cloak {
   transform-origin: 37px 20px;

@@ -863,6 +863,15 @@ footer a:hover { color: var(--accent); }
 }
 :root:not([data-motion="on"]) .falling-layer { display: none; }
 
+/* Anchor the flight layers to the top as the mobile toolbar slides away. */
+.halloween-sky, .christmas-sky, .new-year-sky {
+  height: 100svh;
+  contain: layout paint;
+}
+:root[data-motion="on"] :is(.flying-witch, .flying-sleigh, .flying-plane) {
+  will-change: transform;
+}
+
 /* Preserve the edges of letters as seasonal effects pass behind them. */
 :root[data-holiday] {
   --holiday-vehicle-width: clamp(152px, min(22vw, 28svh), 340px);
